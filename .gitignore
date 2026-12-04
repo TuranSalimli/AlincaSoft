@@ -1,0 +1,16 @@
+
+# Visual Studio
+.vs/
+.vscode/
+
+# Build nəticələri
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+
+# Temporary files
+*.tmp
+*.log
