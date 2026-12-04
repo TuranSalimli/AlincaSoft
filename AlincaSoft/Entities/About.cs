@@ -1,9 +1,8 @@
-namespace AlincaSoftApi.Entities
+namespace AlincaSoftApi.Entities;
+
+public class About : AuditableEntity
 {
-    public class About : BaseEntity
-    {
-        public string Title { get; set; }
-        public string Subtitle { get; set; }
-        public string? ImageUrl { get; set; }
-    }
+    public string Title { get; set; } = string.Empty;
+    public string Subtitle { get; set; } = string.Empty;
+    public string? ImageUrl { get; set; }
 }

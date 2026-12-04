@@ -1,6 +1,23 @@
-@AlincaSoftApi_HostAddress = http://localhost:5041
+@host = http://localhost:5041
+@token = paste-access-token-here
 
-GET {{AlincaSoftApi_HostAddress}}/weatherforecast/
-Accept: application/json
+### Public content
+GET {{host}}/api/site/services?lang=az
 
-###
+### Sign in
+POST {{host}}/api/Account/sign-in
+Content-Type: application/json
+
+{ "userNameOrEmail": "", "password": "" }
+
+### My information
+GET {{host}}/api/Account/my-information
+Authorization: Bearer {{token}}
+
+### Admin: messages
+GET {{host}}/api/Admin/messages?page=1&size=20
+Authorization: Bearer {{token}}
+
+### Dashboard
+GET {{host}}/api/dashboard/content-stats
+Authorization: Bearer {{token}}

@@ -1,0 +1,695 @@
+{
+  "services": [
+    {
+      "slug": "startup",
+      "icon": "rocket",
+      "sortOrder": 0,
+      "tag": {
+        "az": "Startap",
+        "en": "Startup",
+        "ru": "Стартап"
+      },
+      "title": {
+        "az": "Olmayanı yaradırıq",
+        "en": "We build what doesn’t exist yet",
+        "ru": "Создаём то, чего ещё нет"
+      },
+      "text": {
+        "az": "İdeyanız var, amma onu quracaq komanda yoxdur? Biz ideyanı yoxlayır, dizaynını çəkir və bazara çıxacaq ilk versiyasını hazırlayırıq. Mühəndis, dizayner və məhsul meneceri bir masa arxasında.",
+        "en": "Got an idea but no team to build it? We validate it, design it and ship the first version that is ready for real users. Engineers, designers and a product manager at one table.",
+        "ru": "Есть идея, но нет команды, которая её построит? Мы проверим идею, спроектируем продукт и выпустим первую версию для реальных пользователей. Инженеры, дизайнеры и продакт-менеджер за одним столом."
+      },
+      "points": {
+        "az": [
+          "İdeyanın təhlili və bazar yoxlaması",
+          "Prototip, UX və vizual dizayn",
+          "Qısa müddətdə ilk işlək versiya (MVP)",
+          "Böyüməyə hazır arxitektura"
+        ],
+        "en": [
+          "Idea analysis and market validation",
+          "Prototyping, UX and visual design",
+          "A working first version (MVP), fast",
+          "Architecture that is ready to scale"
+        ],
+        "ru": [
+          "Анализ идеи и проверка рынка",
+          "Прототип, UX и визуальный дизайн",
+          "Быстрая первая рабочая версия (MVP)",
+          "Архитектура, готовая к росту"
+        ]
+      }
+    },
+    {
+      "slug": "corporate",
+      "icon": "globe",
+      "sortOrder": 1,
+      "tag": {
+        "az": "Korporativ",
+        "en": "Corporate",
+        "ru": "Корпоративные"
+      },
+      "title": {
+        "az": "Rəqəmsal korporativ həllər",
+        "en": "Digital solutions for business",
+        "ru": "Цифровые решения для бизнеса"
+      },
+      "text": {
+        "az": "Şirkətiniz üçün veb sayt, mobil tətbiq və daxili sistemlər qururuq, onları öz serverlərimizdə saxlayırıq. Bir podratçı, bir müqavilə, bir məsul şəxs.",
+        "en": "We build websites, mobile apps and internal systems for your company, and host them on our own servers. One contractor, one contract, one person in charge.",
+        "ru": "Создаём для вашей компании сайты, мобильные приложения и внутренние системы и размещаем их на собственных серверах. Один подрядчик, один договор, один ответственный."
+      },
+      "points": {
+        "az": [
+          "Korporativ veb saytlar və portallar",
+          "iOS və Android tətbiqləri",
+          "Daxili sistemlər, CRM və ERP inteqrasiyası",
+          "Hosting, domen və bulud xidmətləri"
+        ],
+        "en": [
+          "Corporate websites and portals",
+          "iOS and Android apps",
+          "Internal systems, CRM and ERP integration",
+          "Hosting, domains and cloud services"
+        ],
+        "ru": [
+          "Корпоративные сайты и порталы",
+          "Приложения для iOS и Android",
+          "Внутренние системы, интеграция CRM и ERP",
+          "Хостинг, домены и облачные сервисы"
+        ]
+      }
+    },
+    {
+      "slug": "support",
+      "icon": "shield",
+      "sortOrder": 2,
+      "tag": {
+        "az": "IT Support",
+        "en": "IT Support",
+        "ru": "IT Support"
+      },
+      "title": {
+        "az": "IT dəstək, gecə-gündüz",
+        "en": "IT support, around the clock",
+        "ru": "IT-поддержка круглосуточно"
+      },
+      "text": {
+        "az": "Serverləri, şəbəkəni və əməkdaşlarınızın kompüterlərini izləyir, yeniləyir və qoruyuruq. Çox vaxt problemi siz fərqinə varmadan həll edirik.",
+        "en": "We monitor, update and protect your servers, network and your team’s computers. Most of the time the problem is fixed before you notice it.",
+        "ru": "Следим за серверами, сетью и компьютерами ваших сотрудников, обновляем и защищаем их. Чаще всего проблема решается раньше, чем вы её заметите."
+      },
+      "points": {
+        "az": [
+          "7/24 monitorinq və sürətli reaksiya",
+          "Server, şəbəkə və iş yerlərinin idarəsi",
+          "Təhlükəsizlik və ehtiyat nüsxələr",
+          "Helpdesk və istifadəçi dəstəyi"
+        ],
+        "en": [
+          "24/7 monitoring and fast response",
+          "Server, network and workstation management",
+          "Security and backups",
+          "Helpdesk and user support"
+        ],
+        "ru": [
+          "Мониторинг 24/7 и быстрая реакция",
+          "Управление серверами, сетью и рабочими местами",
+          "Безопасность и резервные копии",
+          "Helpdesk и поддержка пользователей"
+        ]
+      }
+    }
+  ],
+  "products": [
+    {
+      "slug": "orbit-crm",
+      "kind": "crm",
+      "name": "Orbit CRM",
+      "status": "live",
+      "accent": "#2CC4F4",
+      "sortOrder": 0,
+      "tag": {
+        "az": "SaaS",
+        "en": "SaaS",
+        "ru": "SaaS"
+      },
+      "text": {
+        "az": "Müştəri münasibətləri, satış hunisi və komanda tapşırıqları bir paneldə.",
+        "en": "Customer relationships, sales pipeline and team tasks in one dashboard.",
+        "ru": "Работа с клиентами, воронка продаж и задачи команды в одной панели."
+      },
+      "features": {
+        "az": [
+          "Satış hunisi",
+          "Avtomatik xatırlatmalar",
+          "Hesabatlar"
+        ],
+        "en": [
+          "Sales pipeline",
+          "Automatic reminders",
+          "Reports"
+        ],
+        "ru": [
+          "Воронка продаж",
+          "Автонапоминания",
+          "Отчёты"
+        ]
+      }
+    },
+    {
+      "slug": "nova-hr",
+      "kind": "hr",
+      "name": "Nova HR",
+      "status": "live",
+      "accent": "#7C6CFF",
+      "sortOrder": 1,
+      "tag": {
+        "az": "SaaS",
+        "en": "SaaS",
+        "ru": "SaaS"
+      },
+      "text": {
+        "az": "Kadr uçotu, məzuniyyətlər, davamiyyət və əmək haqqı hesablamaları.",
+        "en": "Personnel records, leave, attendance and payroll calculations.",
+        "ru": "Кадровый учёт, отпуска, посещаемость и расчёт зарплаты."
+      },
+      "features": {
+        "az": [
+          "Əmək haqqı",
+          "Davamiyyət",
+          "Əməkdaş portalı"
+        ],
+        "en": [
+          "Payroll",
+          "Attendance",
+          "Employee portal"
+        ],
+        "ru": [
+          "Зарплата",
+          "Посещаемость",
+          "Портал сотрудника"
+        ]
+      }
+    },
+    {
+      "slug": "pulse",
+      "kind": "monitor",
+      "name": "Pulse Monitor",
+      "status": "beta",
+      "accent": "#3BE8B0",
+      "sortOrder": 2,
+      "tag": {
+        "az": "SaaS",
+        "en": "SaaS",
+        "ru": "SaaS"
+      },
+      "text": {
+        "az": "Serverlərin və saytların canlı monitorinqi, dərhal bildirişlər.",
+        "en": "Live monitoring of servers and websites with instant alerts.",
+        "ru": "Мониторинг серверов и сайтов в реальном времени с мгновенными уведомлениями."
+      },
+      "features": {
+        "az": [
+          "Uptime izləmə",
+          "Telegram bildirişləri",
+          "İnsident tarixçəsi"
+        ],
+        "en": [
+          "Uptime tracking",
+          "Telegram alerts",
+          "Incident history"
+        ],
+        "ru": [
+          "Контроль аптайма",
+          "Уведомления в Telegram",
+          "История инцидентов"
+        ]
+      }
+    },
+    {
+      "slug": "stellar-pos",
+      "kind": "pos",
+      "name": "Stellar POS",
+      "status": "live",
+      "accent": "#FFB547",
+      "sortOrder": 3,
+      "tag": {
+        "az": "Platforma",
+        "en": "Platform",
+        "ru": "Платформа"
+      },
+      "text": {
+        "az": "Mağaza və restoranlar üçün satış nöqtəsi, anbar və kassa sistemi.",
+        "en": "Point of sale, inventory and checkout for shops and restaurants.",
+        "ru": "Касса, склад и точка продаж для магазинов и ресторанов."
+      },
+      "features": {
+        "az": [
+          "Anbar uçotu",
+          "Çoxfilial",
+          "Oflayn rejim"
+        ],
+        "en": [
+          "Inventory",
+          "Multi-branch",
+          "Offline mode"
+        ],
+        "ru": [
+          "Складской учёт",
+          "Несколько филиалов",
+          "Офлайн-режим"
+        ]
+      }
+    },
+    {
+      "slug": "comet",
+      "kind": "booking",
+      "name": "Comet Booking",
+      "status": "soon",
+      "accent": "#FF6B9A",
+      "sortOrder": 4,
+      "tag": {
+        "az": "Mobil",
+        "en": "Mobile",
+        "ru": "Мобильное"
+      },
+      "text": {
+        "az": "Klinika, salon və xidmət müəssisələri üçün onlayn rezervasiya.",
+        "en": "Online booking for clinics, salons and service businesses.",
+        "ru": "Онлайн-запись для клиник, салонов и сервисных компаний."
+      },
+      "features": {
+        "az": [
+          "Onlayn növbə",
+          "SMS təsdiq",
+          "Mobil tətbiq"
+        ],
+        "en": [
+          "Online queue",
+          "SMS confirmation",
+          "Mobile app"
+        ],
+        "ru": [
+          "Онлайн-очередь",
+          "SMS-подтверждение",
+          "Мобильное приложение"
+        ]
+      }
+    },
+    {
+      "slug": "nebula-docs",
+      "kind": "docs",
+      "name": "Nebula Docs",
+      "status": "soon",
+      "accent": "#6FDCFF",
+      "sortOrder": 5,
+      "tag": {
+        "az": "SaaS",
+        "en": "SaaS",
+        "ru": "SaaS"
+      },
+      "text": {
+        "az": "Elektron sənəd dövriyyəsi, təsdiq zəncirləri və arxiv.",
+        "en": "Electronic document flow, approval chains and archive.",
+        "ru": "Электронный документооборот, цепочки согласования и архив."
+      },
+      "features": {
+        "az": [
+          "E-imza",
+          "Təsdiq axını",
+          "Axtarış"
+        ],
+        "en": [
+          "E-signature",
+          "Approval flow",
+          "Search"
+        ],
+        "ru": [
+          "Электронная подпись",
+          "Согласование",
+          "Поиск"
+        ]
+      }
+    }
+  ],
+  "stats": [
+    {
+      "value": 50,
+      "suffix": "+",
+      "sortOrder": 0,
+      "label": {
+        "az": "Tamamlanmış layihə",
+        "en": "Projects delivered",
+        "ru": "Завершённых проектов"
+      }
+    },
+    {
+      "value": 30,
+      "suffix": "+",
+      "sortOrder": 1,
+      "label": {
+        "az": "Müştəri və tərəfdaş",
+        "en": "Clients and partners",
+        "ru": "Клиентов и партнёров"
+      }
+    },
+    {
+      "value": 6,
+      "suffix": "",
+      "sortOrder": 2,
+      "label": {
+        "az": "Öz SaaS məhsulumuz",
+        "en": "Own SaaS products",
+        "ru": "Собственных SaaS-продуктов"
+      }
+    },
+    {
+      "value": 24,
+      "suffix": "/7",
+      "sortOrder": 3,
+      "label": {
+        "az": "Texniki dəstək",
+        "en": "Technical support",
+        "ru": "Техническая поддержка"
+      }
+    }
+  ],
+  "contentBlocks": [
+    {
+      "section": "aboutParagraph",
+      "sortOrder": 0,
+      "icon": null,
+      "title": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "subtitle": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "az": "AlincaSoft sadə bir sualla başlayıb: bu hələ yoxdursa, niyə biz qurmayaq? Bu gün komandamızda mühəndislər, dizaynerlər və məhsul menecerləri birlikdə işləyir.",
+        "en": "AlincaSoft started with a simple question: if it doesn’t exist yet, why don’t we build it? Today our team brings engineers, designers and product managers together.",
+        "ru": "AlincaSoft началась с простого вопроса: если этого ещё нет, почему бы не построить это самим? Сегодня в нашей команде вместе работают инженеры, дизайнеры и продакт-менеджеры."
+      }
+    },
+    {
+      "section": "aboutParagraph",
+      "sortOrder": 1,
+      "icon": null,
+      "title": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "subtitle": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "az": "Startaplarla ilk sətir koddan birlikdə işləyirik, şirkətlərin rəqəmsal infrastrukturunu qururuq və qurduğumuzu uzun illər dəstəkləyirik. Layihəni təhvil verib getmirik.",
+        "en": "We work with startups from the very first line of code, build companies’ digital infrastructure and support what we build for years. We don’t hand over a project and walk away.",
+        "ru": "Со стартапами работаем с первой строчки кода, строим цифровую инфраструктуру компаний и годами поддерживаем то, что создали. Мы не сдаём проект, чтобы исчезнуть."
+      }
+    },
+    {
+      "section": "value",
+      "sortOrder": 0,
+      "icon": null,
+      "title": {
+        "az": "Cəsarət",
+        "en": "Courage",
+        "ru": "Смелость"
+      },
+      "subtitle": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "az": "Asan yolu yox, düzgün yolu seçirik. Hətta o yolu ilk dəfə biz açmalı olsaq belə.",
+        "en": "We choose the right way, not the easy one. Even if we have to be the first to take it.",
+        "ru": "Выбираем правильный путь, а не простой. Даже если первыми его прокладываем мы."
+      }
+    },
+    {
+      "section": "value",
+      "sortOrder": 1,
+      "icon": null,
+      "title": {
+        "az": "Dəqiqlik",
+        "en": "Precision",
+        "ru": "Точность"
+      },
+      "subtitle": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "az": "Bir piksel, bir sorğu, bir server. Keyfiyyət kiçik detallardan yaranır.",
+        "en": "One pixel, one request, one server. Quality is made of small details.",
+        "ru": "Один пиксель, один запрос, один сервер. Качество складывается из мелочей."
+      }
+    },
+    {
+      "section": "value",
+      "sortOrder": 2,
+      "icon": null,
+      "title": {
+        "az": "Şəffaflıq",
+        "en": "Transparency",
+        "ru": "Открытость"
+      },
+      "subtitle": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "az": "Müddəti, qiyməti və riskləri işə başlamazdan əvvəl açıq danışırıq.",
+        "en": "We talk openly about timelines, costs and risks before work begins.",
+        "ru": "Сроки, стоимость и риски обсуждаем честно ещё до начала работы."
+      }
+    },
+    {
+      "section": "value",
+      "sortOrder": 3,
+      "icon": null,
+      "title": {
+        "az": "Davamlılıq",
+        "en": "Commitment",
+        "ru": "Надёжность"
+      },
+      "subtitle": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "az": "Qurduğumuz məhsul böyüdükcə biz də onun yanında qalırıq.",
+        "en": "As the product we built grows, we stay by its side.",
+        "ru": "Продукт, который мы создали, растёт, и мы остаёмся рядом с ним."
+      }
+    },
+    {
+      "section": "processStep",
+      "sortOrder": 0,
+      "icon": null,
+      "title": {
+        "az": "Tanışlıq",
+        "en": "Discovery",
+        "ru": "Знакомство"
+      },
+      "subtitle": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "az": "Biznesi, istifadəçini və məqsədi öyrənirik.",
+        "en": "We learn the business, the users and the goal.",
+        "ru": "Изучаем бизнес, пользователей и цель."
+      }
+    },
+    {
+      "section": "processStep",
+      "sortOrder": 1,
+      "icon": null,
+      "title": {
+        "az": "Dizayn",
+        "en": "Design",
+        "ru": "Дизайн"
+      },
+      "subtitle": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "az": "Kod yazmazdan əvvəl prototip və interfeys.",
+        "en": "Prototype and interface before any code.",
+        "ru": "Прототип и интерфейс ещё до кода."
+      }
+    },
+    {
+      "section": "processStep",
+      "sortOrder": 2,
+      "icon": null,
+      "title": {
+        "az": "Hazırlanma",
+        "en": "Development",
+        "ru": "Разработка"
+      },
+      "subtitle": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "az": "Qısa sprintlər, hər həftə görünən nəticə.",
+        "en": "Short sprints, visible results every week.",
+        "ru": "Короткие спринты, видимый результат каждую неделю."
+      }
+    },
+    {
+      "section": "processStep",
+      "sortOrder": 3,
+      "icon": null,
+      "title": {
+        "az": "Buraxılış",
+        "en": "Launch",
+        "ru": "Запуск"
+      },
+      "subtitle": {
+        "az": "",
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "az": "İşə salma, monitorinq və davamlı inkişaf.",
+        "en": "Go-live, monitoring and continuous improvement.",
+        "ru": "Запуск, мониторинг и постоянное развитие."
+      }
+    },
+    {
+      "section": "missionArm",
+      "sortOrder": 0,
+      "icon": "rocket",
+      "title": {
+        "az": "Yaratmaq",
+        "en": "Create",
+        "ru": "Создавать"
+      },
+      "subtitle": {
+        "az": "Startap",
+        "en": "Startups",
+        "ru": "Стартапы"
+      },
+      "text": {
+        "az": "Olmayan məhsulları yaradırıq. İdeyadan ilk istifadəçiyə qədər yanınızdayıq.",
+        "en": "We create products that don’t exist yet. We’re with you from the idea to the first user.",
+        "ru": "Создаём продукты, которых ещё нет. Рядом с вами от идеи до первого пользователя."
+      }
+    },
+    {
+      "section": "missionArm",
+      "sortOrder": 1,
+      "icon": "globe",
+      "title": {
+        "az": "Rəqəmsallaşdırmaq",
+        "en": "Digitalise",
+        "ru": "Цифровизировать"
+      },
+      "subtitle": {
+        "az": "Korporativ həllər",
+        "en": "Corporate solutions",
+        "ru": "Корпоративные решения"
+      },
+      "text": {
+        "az": "Veb sayt, mobil tətbiq, hosting. Şirkətlərin rəqəmsal ehtiyacı bir yerdə.",
+        "en": "Websites, mobile apps, hosting. Everything a company needs digitally, in one place.",
+        "ru": "Сайт, мобильное приложение, хостинг. Всё цифровое для компании в одном месте."
+      }
+    },
+    {
+      "section": "missionArm",
+      "sortOrder": 2,
+      "icon": "shield",
+      "title": {
+        "az": "Qorumaq",
+        "en": "Protect",
+        "ru": "Защищать"
+      },
+      "subtitle": {
+        "az": "IT dəstək",
+        "en": "IT support",
+        "ru": "IT-поддержка"
+      },
+      "text": {
+        "az": "Sistemləri izləyir, yeniləyir və problemləri siz görmədən həll edirik.",
+        "en": "We monitor and update systems and fix problems before you see them.",
+        "ru": "Следим за системами, обновляем их и решаем проблемы раньше, чем вы их увидите."
+      }
+    }
+  ],
+  "techGroups": [
+    {
+      "slug": "web",
+      "sortOrder": 0,
+      "label": {
+        "az": "Veb və interfeys",
+        "en": "Web and interface",
+        "ru": "Веб и интерфейсы"
+      },
+      "items": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS",
+        "Three.js",
+        "Figma"
+      ]
+    },
+    {
+      "slug": "core",
+      "sortOrder": 1,
+      "label": {
+        "az": "Backend və mobil",
+        "en": "Backend and mobile",
+        "ru": "Бэкенд и мобильная разработка"
+      },
+      "items": [
+        ".NET",
+        "Node.js",
+        "Python",
+        "Flutter",
+        "Swift",
+        "Kotlin"
+      ]
+    },
+    {
+      "slug": "infra",
+      "sortOrder": 2,
+      "label": {
+        "az": "Məlumat və infrastruktur",
+        "en": "Data and infrastructure",
+        "ru": "Данные и инфраструктура"
+      },
+      "items": [
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Kubernetes",
+        "Nginx",
+        "Linux",
+        "Cloudflare",
+        "Google Cloud"
+      ]
+    }
+  ]
+}

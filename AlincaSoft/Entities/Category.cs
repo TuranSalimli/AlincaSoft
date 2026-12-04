@@ -1,8 +1,7 @@
-namespace AlincaSoftApi.Entities
+namespace AlincaSoftApi.Entities;
+
+public class Category : AuditableEntity
 {
-    public class Category:BaseEntity
-    {
-        public string Name { get; set; }
-        public ICollection<Project> Projects { get; set; }
-    }
+    public string Name { get; set; } = string.Empty;
+    public ICollection<Project> Projects { get; set; } = new List<Project>();
 }

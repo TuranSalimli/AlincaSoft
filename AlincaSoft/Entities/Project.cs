@@ -1,16 +1,13 @@
-namespace AlincaSoftApi.Entities
+namespace AlincaSoftApi.Entities;
+
+public class Project : AuditableEntity
 {
-    public class Project :BaseEntity
-    {
-        public Guid CategoryId { get; set; }
-        public string Title  { get; set; }
-        public string Subtitle { get; set; }
-        public string Description { get; set; }
-        public string Link { get; set; }
-        public string ImageUrl { get; set; }
-        public ICollection<ProjectImage> ProjectImages { get; set; }
-        public Category Category { get; set; }
-
-
-    }
+    public Guid CategoryId { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string Subtitle { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string Link { get; set; } = string.Empty;
+    public string ImageUrl { get; set; } = string.Empty;
+    public ICollection<ProjectImage> ProjectImages { get; set; } = new List<ProjectImage>();
+    public Category Category { get; set; } = null!;
 }

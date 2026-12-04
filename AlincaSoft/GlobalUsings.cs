@@ -1,0 +1,9 @@
+global using AlincaSoftApi.Abstractions;
+global using AlincaSoftApi.Common;
+global using AlincaSoftApi.Contexts;
+global using AlincaSoftApi.DTOs;
+global using AlincaSoftApi.Entities;
+global using AlincaSoftApi.Enums;
+global using AlincaSoftApi.Exceptions;
+global using AlincaSoftApi.Helpers;
+global using Microsoft.EntityFrameworkCore;

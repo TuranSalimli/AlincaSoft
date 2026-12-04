@@ -1,11 +1,8 @@
-namespace AlincaSoftApi.Entities
+namespace AlincaSoftApi.Entities;
+
+public class ProjectImage : AuditableEntity
 {
-    public class ProjectImage :BaseEntity
-    {
-        public Guid ProjectId { get; set; }
-
-        public string ImageUrl { get; set; }
-
-        public Project Project { get; set; }
-    }
+    public Guid ProjectId { get; set; }
+    public string ImageUrl { get; set; } = string.Empty;
+    public Project Project { get; set; } = null!;
 }
