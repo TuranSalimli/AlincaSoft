@@ -17,6 +17,7 @@ public class AlincaSoftDbContext(DbContextOptions<AlincaSoftDbContext> options) 
     public DbSet<Service> Services => Set<Service>();
     public DbSet<Product> Products => Set<Product>();
     public DbSet<Stat> Stats => Set<Stat>();
+    public DbSet<Partner> Partners => Set<Partner>();
     public DbSet<ContentBlock> ContentBlocks => Set<ContentBlock>();
     public DbSet<TechGroup> TechGroups => Set<TechGroup>();
 

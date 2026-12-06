@@ -21,6 +21,7 @@ public class AutoMapperProfile : Profile
         CreateMap<Service, ServiceGetDTO>();
         CreateMap<Product, ProductGetDTO>();
         CreateMap<Stat, StatGetDTO>();
+        CreateMap<Partner, PartnerGetDTO>();
         CreateMap<ContentBlock, ContentBlockGetDTO>();
         CreateMap<TechGroup, TechGroupGetDTO>();
     }

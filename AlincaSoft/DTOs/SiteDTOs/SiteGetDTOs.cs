@@ -5,6 +5,8 @@ public record SiteServiceDTO(string Id, string No, string Icon, string Tag, stri
 
 public record SiteProductDTO(string Id, string Kind, string Name, string Tag, string Status, string Accent, string Text, List<string> Features);
 
+public record SitePartnerDTO(string Name, string Logo, string? Website);
+
 public record SiteStatDTO(int Value, string Suffix, string Label);
 
 public record SiteAboutDTO(List<string> Text, List<SiteStatDTO> Stats);

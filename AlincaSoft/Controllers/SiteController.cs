@@ -21,6 +21,13 @@ public class SiteController(ISiteService siteService) : ControllerBase
         return Ok(response);
     }
 
+    [HttpGet("partners")]
+    public async Task<IActionResult> GetPartners(CancellationToken cancellationToken = default)
+    {
+        var response = await siteService.GetPartnersAsync(cancellationToken);
+        return Ok(response);
+    }
+
     [HttpGet("about")]
     public async Task<IActionResult> GetAbout([FromQuery] string? lang, CancellationToken cancellationToken = default)
     {

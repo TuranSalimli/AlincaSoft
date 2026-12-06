@@ -12,6 +12,7 @@ public class DashboardService(AlincaSoftDbContext context, IMapper mapper) : IDa
             Services = await context.Services.CountAsync(cancellationToken),
             Products = await context.Products.CountAsync(cancellationToken),
             Projects = await context.Projects.CountAsync(cancellationToken),
+            Partners = await context.Partners.CountAsync(cancellationToken),
             Categories = await context.Categories.CountAsync(cancellationToken),
             Users = await context.Users.CountAsync(cancellationToken)
         };

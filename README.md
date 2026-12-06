@@ -42,11 +42,11 @@ Email alınmasa, müraciət yenə saxlanılır, xəta log-a yazılır.
 ## Endpoint-lər
 | Kim | Yol |
 |---|---|
-| Hamı | `GET /api/site/{services,products,about,content}?lang=az\|en\|ru` |
+| Hamı | `GET /api/site/{services,products,about,content}?lang=az\|en\|ru`, `GET /api/site/partners` |
 | Hamı | `GET /api/{Abouts,Categories,Projects,ContactInfos}` |
 | Hamı | `POST /api/ContactUss/apply`, `POST /api/ContactUss/question` |
 | Hamı | `POST /api/Account/{sign-in,refresh-token,logout}` |
 | Daxil olmuş | `POST /api/Account/change-password`, `GET /api/Account/my-information` |
 | Admin | `POST /api/Account/sign-up` |
-| Admin | `/api/Admin/{abouts,categories,projects,services,products,stats,content-blocks,tech-groups,contact-info,messages,users}` |
+| Admin | `/api/Admin/{abouts,categories,projects,services,products,stats,partners,content-blocks,tech-groups,contact-info,messages,users}` |
 | Admin | `GET /api/dashboard/{content-stats,message-stats,latest-messages}` |

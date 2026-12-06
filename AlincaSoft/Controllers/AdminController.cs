@@ -14,6 +14,7 @@ public class AdminController(
     IServiceService serviceService,
     IProductService productService,
     IStatService statService,
+    IPartnerService partnerService,
     IContentBlockService contentBlockService,
     ITechGroupService techGroupService,
     IContactInfoService contactInfoService,
@@ -247,6 +248,45 @@ public class AdminController(
     public async Task<IActionResult> DeleteStat(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await statService.DeleteAsync(id, cancellationToken);
+        return Ok(response);
+    }
+    #endregion
+
+    #region Partner
+    [HttpGet("partners")]
+    public async Task<IActionResult> GetAllPartners(CancellationToken cancellationToken = default)
+    {
+        var response = await partnerService.GetAllAsync(cancellationToken);
+        return Ok(response);
+    }
+
+    [HttpGet("partners/{id:guid}")]
+    public async Task<IActionResult> GetPartnerById(Guid id, CancellationToken cancellationToken = default)
+    {
+        var response = await partnerService.GetByIdAsync(id, cancellationToken);
+        return Ok(response);
+    }
+
+    [HttpPost("partners")]
+    [RequestSizeLimit(5 * 1024 * 1024)] // one logo of up to 2MB
+    public async Task<IActionResult> CreatePartner([FromForm] PartnerPostDTO postDTO, CancellationToken cancellationToken = default)
+    {
+        var response = await partnerService.CreateAsync(postDTO, cancellationToken);
+        return StatusCode(response.StatusCode, response);
+    }
+
+    [HttpPut("partners/{id:guid}")]
+    [RequestSizeLimit(5 * 1024 * 1024)] // one logo of up to 2MB
+    public async Task<IActionResult> UpdatePartner(Guid id, [FromForm] PartnerPutDTO putDTO, CancellationToken cancellationToken = default)
+    {
+        var response = await partnerService.UpdateAsync(id, putDTO, cancellationToken);
+        return Ok(response);
+    }
+
+    [HttpDelete("partners/{id:guid}")]
+    public async Task<IActionResult> DeletePartner(Guid id, CancellationToken cancellationToken = default)
+    {
+        var response = await partnerService.DeleteAsync(id, cancellationToken);
         return Ok(response);
     }
     #endregion

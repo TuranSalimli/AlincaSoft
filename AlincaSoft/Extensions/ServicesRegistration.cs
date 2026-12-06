@@ -55,6 +55,7 @@ public static class ServicesRegistration
         services.AddScoped<IServiceService, ServiceService>();
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IStatService, StatService>();
+        services.AddScoped<IPartnerService, PartnerService>();
         services.AddScoped<IContentBlockService, ContentBlockService>();
         services.AddScoped<ITechGroupService, TechGroupService>();
         services.AddScoped<ISiteService, SiteService>();
