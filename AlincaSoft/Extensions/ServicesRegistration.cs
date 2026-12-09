@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Text;
 using System.Threading.RateLimiting;
+using AlincaSoftApi.Abstractions.InternalService;
 using AlincaSoftApi.Authorization;
 using AlincaSoftApi.Concretes.ExternalService;
 using AlincaSoftApi.Concretes.InternalService;
@@ -60,6 +61,7 @@ public static class ServicesRegistration
         services.AddScoped<ITechGroupService, TechGroupService>();
         services.AddScoped<ISiteService, SiteService>();
         services.AddScoped<IDashboardService, DashboardService>();
+        services.AddScoped<IBlogService, BlogService>();
 
         //RateLimit
         services.AddRateLimiter(options =>

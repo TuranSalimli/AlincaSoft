@@ -1,4 +1,6 @@
+using AlincaSoftApi.Abstractions.InternalService;
 using AlincaSoftApi.Authorization;
+using AlincaSoftApi.DTOs.BlogDTOs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,6 +21,7 @@ public class AdminController(
     ITechGroupService techGroupService,
     IContactInfoService contactInfoService,
     IContactUsService contactUsService,
+    IBlogService blogService,
     IUserService userService) : ControllerBase
 {
     #region About
@@ -442,5 +445,41 @@ public class AdminController(
         var response = await userService.DeleteAsync(id);
         return Ok(response);
     }
+    #endregion
+    #region Blog
+    [HttpGet("blogs")]
+    public async Task<IActionResult> GetAllBlogs(CancellationToken cancellationToken = default)
+    {
+        var response = await blogService.GetAllAsync(cancellationToken);
+        return Ok(response);
+    }
+
+    [HttpGet("blogs/{id:guid}")]
+    public async Task<IActionResult> GetBlogById(Guid id, CancellationToken cancellationToken = default)
+    {
+        var response = await blogService.GetByIdAsync(id,cancellationToken);
+        return Ok(response);
+    }
+    [HttpPost("blogs")]
+    [RequestSizeLimit(5 * 1024 * 1024)] // one logo of up to 2MB
+    public async Task<IActionResult> CreateBlog([FromForm] BlogPostDTO dto, CancellationToken cancellationToken = default)
+    {
+        var response = await blogService.CreateAsync(dto,cancellationToken);
+        return Ok(response);
+    }
+    [HttpPut("blogs/{id:guid}")]
+    [RequestSizeLimit(5 * 1024 * 1024)] // one logo of up to 2MB
+    public async Task<IActionResult> UpdateBlog(Guid id, [FromForm] BlogPutDTO dto, CancellationToken cancellationToken = default)
+    {
+        var response = await blogService.UpdateAsync(id,dto,cancellationToken);
+        return Ok(response);
+    }
+    [HttpDelete("blogs")]
+    public async Task<IActionResult> DeleteBlog(Guid id, CancellationToken cancellationToken = default)
+    {
+        var response = await blogService.DeleteAsync(id, cancellationToken);
+        return Ok(response);
+    }
+
     #endregion
 }

@@ -50,14 +50,14 @@ app.UseAuthorization();
 app.UseMiddleware<SecurityStampValidationMiddleware>();
 app.UseMiddleware<UserDeactivationMiddleware>();
 
-/*if (app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-*/
-app.UseSwagger();
-app.UseSwaggerUI();
+
+//app.UseSwagger();
+//app.UseSwaggerUI();
 
 app.MapControllers();
 

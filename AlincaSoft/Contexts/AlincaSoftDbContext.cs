@@ -20,6 +20,7 @@ public class AlincaSoftDbContext(DbContextOptions<AlincaSoftDbContext> options) 
     public DbSet<Partner> Partners => Set<Partner>();
     public DbSet<ContentBlock> ContentBlocks => Set<ContentBlock>();
     public DbSet<TechGroup> TechGroups => Set<TechGroup>();
+    public DbSet<Blog> Blogs => Set<Blog>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

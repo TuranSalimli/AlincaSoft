@@ -1,3 +1,4 @@
+using AlincaSoftApi.DTOs.BlogDTOs;
 using AutoMapper;
 
 namespace AlincaSoftApi.Mappings;
@@ -24,6 +25,8 @@ public class AutoMapperProfile : Profile
         CreateMap<Partner, PartnerGetDTO>();
         CreateMap<ContentBlock, ContentBlockGetDTO>();
         CreateMap<TechGroup, TechGroupGetDTO>();
+
+        CreateMap<Blog, BlogGetDTO>();
     }
 }
 
@@ -73,6 +76,14 @@ public class InputMappingProfile : Profile
 
         CreateMap<TechGroupPostDTO, TechGroup>(MemberList.Source);
         CreateMap<TechGroupPutDTO, TechGroup>(MemberList.Source);
+
+
+        // Blog mappings
+        CreateMap<BlogPostDTO, Blog>(MemberList.None)
+            .ForMember(dest => dest.ImageUrl, opt => opt.Ignore());
+
+        CreateMap<BlogPutDTO, Blog>(MemberList.None)
+            .ForMember(dest => dest.ImageUrl, opt => opt.Ignore());
     }
 
     private static string? NullIfBlank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value;
