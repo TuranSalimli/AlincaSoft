@@ -39,8 +39,9 @@ public class ContactUsService(AlincaSoftDbContext context, IEmailService emailSe
     public async Task<Response<PagedResponse<MessageGetDTO>>> GetAllAsync(
         MessageType? type, MessageStatus? status, int page, int size, CancellationToken cancellationToken = default)
     {
-        page = Math.Max(page, 1);
         size = Math.Clamp(size, 1, 100);
+        // The upper bound keeps (page - 1) * size from overflowing into a negative offset.
+        page = Math.Clamp(page, 1, int.MaxValue / size);
 
         var query = context.ContactUss.AsNoTracking();
         if (type is not null)

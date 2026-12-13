@@ -10,6 +10,7 @@ using AlincaSoftApi.Security;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
 
@@ -107,10 +108,21 @@ public static class ServicesRegistration
             };
         });
 
+        services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
+
         services.AddAuthorization(options =>
         {
             options.AddPolicy(Policies.AdminOnly, policy =>
                 policy.RequireClaim(UserClaims.Role, nameof(Roles.Admin)));
+
+            options.AddPolicy(Policies.Staff, policy =>
+                policy.RequireAssertion(context =>
+                    context.User.HasClaim(UserClaims.Role, nameof(Roles.Admin)) ||
+                    context.User.HasClaim(claim => claim.Type == UserClaims.Permission)));
+
+            foreach (var permission in Permissions.All)
+                options.AddPolicy(permission, policy =>
+                    policy.Requirements.Add(new PermissionRequirement(permission)));
         });
     }
 

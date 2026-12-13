@@ -12,6 +12,8 @@ public static class UserExtensions
         new(UserClaims.Email, user.Email),
         new(UserClaims.FullName, user.FullName),
         new(UserClaims.Role, user.Role.ToString()),
-        new(UserClaims.SecurityStamp, user.SecurityStamp)
+        new(UserClaims.SecurityStamp, user.SecurityStamp),
+        .. RolePermissions.Resolve(user.Role, user.CustomPermissions)
+            .Select(permission => new Claim(UserClaims.Permission, permission))
     ];
 }

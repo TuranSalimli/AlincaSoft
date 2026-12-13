@@ -1,3 +1,4 @@
+using AlincaSoftApi.Authorization;
 using FluentValidation;
 
 namespace AlincaSoftApi.Validators;
@@ -17,6 +18,7 @@ public class SignUpDTOValidator : AbstractValidator<SignUpDTO>
         RuleFor(x => x.FullName).RequiredText(200);
         RuleFor(x => x.Email).ValidEmail();
         RuleFor(x => x.Password).StrongPassword();
+        RuleFor(x => x.Role).IsInEnum().WithMessage("Rol düzgün deyil.");
     }
 }
 
@@ -51,4 +53,12 @@ public class UserPutDTOValidator : AbstractValidator<UserPutDTO>
         RuleFor(x => x.FullName).RequiredText(200);
         RuleFor(x => x.Role).IsInEnum().WithMessage("Rol düzgün deyil.");
     }
+}
+
+public class UserPermissionsPutDTOValidator : AbstractValidator<UserPermissionsPutDTO>
+{
+    public UserPermissionsPutDTOValidator() =>
+        RuleForEach(x => x.Permissions)
+            .Must(permission => Permissions.All.Contains(permission))
+            .WithMessage("Naməlum icazə: {PropertyValue}");
 }

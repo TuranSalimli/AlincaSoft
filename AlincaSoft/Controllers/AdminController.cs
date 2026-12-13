@@ -8,7 +8,7 @@ namespace AlincaSoftApi.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize(Policy = Policies.AdminOnly)]
+[Authorize(Policy = Policies.Staff)]
 public class AdminController(
     IAboutService aboutService,
     ICategoryService categoryService,
@@ -26,6 +26,7 @@ public class AdminController(
 {
     #region About
     [HttpGet("abouts")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> GetAllAbouts(CancellationToken cancellationToken = default)
     {
         var response = await aboutService.GetAllAsync(cancellationToken);
@@ -33,6 +34,7 @@ public class AdminController(
     }
 
     [HttpGet("abouts/{id:guid}")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> GetAboutById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await aboutService.GetByIdAsync(id, cancellationToken);
@@ -40,6 +42,7 @@ public class AdminController(
     }
 
     [HttpPost("abouts")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> CreateAbout([FromForm] AboutPostDTO postDTO, CancellationToken cancellationToken = default)
     {
         var response = await aboutService.CreateAsync(postDTO, cancellationToken);
@@ -47,6 +50,7 @@ public class AdminController(
     }
 
     [HttpPut("abouts/{id:guid}")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> UpdateAbout(Guid id, [FromForm] AboutPutDTO putDTO, CancellationToken cancellationToken = default)
     {
         var response = await aboutService.UpdateAsync(id, putDTO, cancellationToken);
@@ -54,6 +58,7 @@ public class AdminController(
     }
 
     [HttpDelete("abouts/{id:guid}")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> DeleteAbout(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await aboutService.DeleteAsync(id, cancellationToken);
@@ -63,6 +68,7 @@ public class AdminController(
 
     #region Category
     [HttpGet("categories")]
+    [Authorize(Policy = Permissions.Projects)]
     public async Task<IActionResult> GetAllCategories(CancellationToken cancellationToken = default)
     {
         var response = await categoryService.GetAllAsync(cancellationToken);
@@ -70,6 +76,7 @@ public class AdminController(
     }
 
     [HttpGet("categories/{id:guid}")]
+    [Authorize(Policy = Permissions.Projects)]
     public async Task<IActionResult> GetCategoryById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await categoryService.GetByIdAsync(id, cancellationToken);
@@ -77,6 +84,7 @@ public class AdminController(
     }
 
     [HttpPost("categories")]
+    [Authorize(Policy = Permissions.Projects)]
     public async Task<IActionResult> CreateCategory([FromBody] CategoryPostDTO postDTO, CancellationToken cancellationToken = default)
     {
         var response = await categoryService.CreateAsync(postDTO, cancellationToken);
@@ -84,6 +92,7 @@ public class AdminController(
     }
 
     [HttpPut("categories/{id:guid}")]
+    [Authorize(Policy = Permissions.Projects)]
     public async Task<IActionResult> UpdateCategory(Guid id, [FromBody] CategoryPutDTO putDTO, CancellationToken cancellationToken = default)
     {
         var response = await categoryService.UpdateAsync(id, putDTO, cancellationToken);
@@ -91,6 +100,7 @@ public class AdminController(
     }
 
     [HttpDelete("categories/{id:guid}")]
+    [Authorize(Policy = Permissions.Projects)]
     public async Task<IActionResult> DeleteCategory(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await categoryService.DeleteAsync(id, cancellationToken);
@@ -100,6 +110,7 @@ public class AdminController(
 
     #region Project
     [HttpGet("projects")]
+    [Authorize(Policy = Permissions.Projects)]
     public async Task<IActionResult> GetAllProjects(CancellationToken cancellationToken = default)
     {
         var response = await projectService.GetAllAsync(cancellationToken);
@@ -107,6 +118,7 @@ public class AdminController(
     }
 
     [HttpGet("projects/{id:guid}")]
+    [Authorize(Policy = Permissions.Projects)]
     public async Task<IActionResult> GetProjectById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await projectService.GetByIdAsync(id, cancellationToken);
@@ -114,6 +126,7 @@ public class AdminController(
     }
 
     [HttpPost("projects")]
+    [Authorize(Policy = Permissions.Projects)]
     [RequestSizeLimit(25 * 1024 * 1024)] // main image + up to 10 gallery images of 2MB each
     public async Task<IActionResult> CreateProject([FromForm] ProjectPostDTO postDTO, CancellationToken cancellationToken = default)
     {
@@ -122,6 +135,7 @@ public class AdminController(
     }
 
     [HttpPut("projects/{id:guid}")]
+    [Authorize(Policy = Permissions.Projects)]
     [RequestSizeLimit(25 * 1024 * 1024)] // main image + up to 10 gallery images of 2MB each
     public async Task<IActionResult> UpdateProject(Guid id, [FromForm] ProjectPutDTO putDTO, CancellationToken cancellationToken = default)
     {
@@ -130,6 +144,7 @@ public class AdminController(
     }
 
     [HttpDelete("projects/{id:guid}")]
+    [Authorize(Policy = Permissions.Projects)]
     public async Task<IActionResult> DeleteProject(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await projectService.DeleteAsync(id, cancellationToken);
@@ -137,6 +152,7 @@ public class AdminController(
     }
 
     [HttpDelete("projects/images/{imageId:guid}")]
+    [Authorize(Policy = Permissions.Projects)]
     public async Task<IActionResult> DeleteProjectImage(Guid imageId, CancellationToken cancellationToken = default)
     {
         var response = await projectService.DeleteImageAsync(imageId, cancellationToken);
@@ -146,6 +162,7 @@ public class AdminController(
 
     #region Service
     [HttpGet("services")]
+    [Authorize(Policy = Permissions.Services)]
     public async Task<IActionResult> GetAllServices(CancellationToken cancellationToken = default)
     {
         var response = await serviceService.GetAllAsync(cancellationToken);
@@ -153,6 +170,7 @@ public class AdminController(
     }
 
     [HttpGet("services/{id:guid}")]
+    [Authorize(Policy = Permissions.Services)]
     public async Task<IActionResult> GetServiceById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await serviceService.GetByIdAsync(id, cancellationToken);
@@ -160,6 +178,7 @@ public class AdminController(
     }
 
     [HttpPost("services")]
+    [Authorize(Policy = Permissions.Services)]
     public async Task<IActionResult> CreateService([FromBody] ServicePostDTO postDTO, CancellationToken cancellationToken = default)
     {
         var response = await serviceService.CreateAsync(postDTO, cancellationToken);
@@ -167,6 +186,7 @@ public class AdminController(
     }
 
     [HttpPut("services/{id:guid}")]
+    [Authorize(Policy = Permissions.Services)]
     public async Task<IActionResult> UpdateService(Guid id, [FromBody] ServicePutDTO putDTO, CancellationToken cancellationToken = default)
     {
         var response = await serviceService.UpdateAsync(id, putDTO, cancellationToken);
@@ -174,6 +194,7 @@ public class AdminController(
     }
 
     [HttpDelete("services/{id:guid}")]
+    [Authorize(Policy = Permissions.Services)]
     public async Task<IActionResult> DeleteService(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await serviceService.DeleteAsync(id, cancellationToken);
@@ -183,6 +204,7 @@ public class AdminController(
 
     #region Product
     [HttpGet("products")]
+    [Authorize(Policy = Permissions.Services)]
     public async Task<IActionResult> GetAllProducts(CancellationToken cancellationToken = default)
     {
         var response = await productService.GetAllAsync(cancellationToken);
@@ -190,6 +212,7 @@ public class AdminController(
     }
 
     [HttpGet("products/{id:guid}")]
+    [Authorize(Policy = Permissions.Services)]
     public async Task<IActionResult> GetProductById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await productService.GetByIdAsync(id, cancellationToken);
@@ -197,6 +220,7 @@ public class AdminController(
     }
 
     [HttpPost("products")]
+    [Authorize(Policy = Permissions.Services)]
     public async Task<IActionResult> CreateProduct([FromBody] ProductPostDTO postDTO, CancellationToken cancellationToken = default)
     {
         var response = await productService.CreateAsync(postDTO, cancellationToken);
@@ -204,6 +228,7 @@ public class AdminController(
     }
 
     [HttpPut("products/{id:guid}")]
+    [Authorize(Policy = Permissions.Services)]
     public async Task<IActionResult> UpdateProduct(Guid id, [FromBody] ProductPutDTO putDTO, CancellationToken cancellationToken = default)
     {
         var response = await productService.UpdateAsync(id, putDTO, cancellationToken);
@@ -211,6 +236,7 @@ public class AdminController(
     }
 
     [HttpDelete("products/{id:guid}")]
+    [Authorize(Policy = Permissions.Services)]
     public async Task<IActionResult> DeleteProduct(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await productService.DeleteAsync(id, cancellationToken);
@@ -220,6 +246,7 @@ public class AdminController(
 
     #region Stat
     [HttpGet("stats")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> GetAllStats(CancellationToken cancellationToken = default)
     {
         var response = await statService.GetAllAsync(cancellationToken);
@@ -227,6 +254,7 @@ public class AdminController(
     }
 
     [HttpGet("stats/{id:guid}")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> GetStatById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await statService.GetByIdAsync(id, cancellationToken);
@@ -234,6 +262,7 @@ public class AdminController(
     }
 
     [HttpPost("stats")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> CreateStat([FromBody] StatPostDTO postDTO, CancellationToken cancellationToken = default)
     {
         var response = await statService.CreateAsync(postDTO, cancellationToken);
@@ -241,6 +270,7 @@ public class AdminController(
     }
 
     [HttpPut("stats/{id:guid}")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> UpdateStat(Guid id, [FromBody] StatPutDTO putDTO, CancellationToken cancellationToken = default)
     {
         var response = await statService.UpdateAsync(id, putDTO, cancellationToken);
@@ -248,6 +278,7 @@ public class AdminController(
     }
 
     [HttpDelete("stats/{id:guid}")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> DeleteStat(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await statService.DeleteAsync(id, cancellationToken);
@@ -257,6 +288,7 @@ public class AdminController(
 
     #region Partner
     [HttpGet("partners")]
+    [Authorize(Policy = Permissions.Partners)]
     public async Task<IActionResult> GetAllPartners(CancellationToken cancellationToken = default)
     {
         var response = await partnerService.GetAllAsync(cancellationToken);
@@ -264,6 +296,7 @@ public class AdminController(
     }
 
     [HttpGet("partners/{id:guid}")]
+    [Authorize(Policy = Permissions.Partners)]
     public async Task<IActionResult> GetPartnerById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await partnerService.GetByIdAsync(id, cancellationToken);
@@ -271,6 +304,7 @@ public class AdminController(
     }
 
     [HttpPost("partners")]
+    [Authorize(Policy = Permissions.Partners)]
     [RequestSizeLimit(5 * 1024 * 1024)] // one logo of up to 2MB
     public async Task<IActionResult> CreatePartner([FromForm] PartnerPostDTO postDTO, CancellationToken cancellationToken = default)
     {
@@ -279,6 +313,7 @@ public class AdminController(
     }
 
     [HttpPut("partners/{id:guid}")]
+    [Authorize(Policy = Permissions.Partners)]
     [RequestSizeLimit(5 * 1024 * 1024)] // one logo of up to 2MB
     public async Task<IActionResult> UpdatePartner(Guid id, [FromForm] PartnerPutDTO putDTO, CancellationToken cancellationToken = default)
     {
@@ -287,6 +322,7 @@ public class AdminController(
     }
 
     [HttpDelete("partners/{id:guid}")]
+    [Authorize(Policy = Permissions.Partners)]
     public async Task<IActionResult> DeletePartner(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await partnerService.DeleteAsync(id, cancellationToken);
@@ -296,6 +332,7 @@ public class AdminController(
 
     #region ContentBlock
     [HttpGet("content-blocks")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> GetAllContentBlocks(CancellationToken cancellationToken = default)
     {
         var response = await contentBlockService.GetAllAsync(cancellationToken);
@@ -303,6 +340,7 @@ public class AdminController(
     }
 
     [HttpGet("content-blocks/{id:guid}")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> GetContentBlockById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await contentBlockService.GetByIdAsync(id, cancellationToken);
@@ -310,6 +348,7 @@ public class AdminController(
     }
 
     [HttpPost("content-blocks")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> CreateContentBlock([FromBody] ContentBlockPostDTO postDTO, CancellationToken cancellationToken = default)
     {
         var response = await contentBlockService.CreateAsync(postDTO, cancellationToken);
@@ -317,6 +356,7 @@ public class AdminController(
     }
 
     [HttpPut("content-blocks/{id:guid}")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> UpdateContentBlock(Guid id, [FromBody] ContentBlockPutDTO putDTO, CancellationToken cancellationToken = default)
     {
         var response = await contentBlockService.UpdateAsync(id, putDTO, cancellationToken);
@@ -324,6 +364,7 @@ public class AdminController(
     }
 
     [HttpDelete("content-blocks/{id:guid}")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> DeleteContentBlock(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await contentBlockService.DeleteAsync(id, cancellationToken);
@@ -333,6 +374,7 @@ public class AdminController(
 
     #region TechGroup
     [HttpGet("tech-groups")]
+    [Authorize(Policy = Permissions.Technologies)]
     public async Task<IActionResult> GetAllTechGroups(CancellationToken cancellationToken = default)
     {
         var response = await techGroupService.GetAllAsync(cancellationToken);
@@ -340,6 +382,7 @@ public class AdminController(
     }
 
     [HttpGet("tech-groups/{id:guid}")]
+    [Authorize(Policy = Permissions.Technologies)]
     public async Task<IActionResult> GetTechGroupById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await techGroupService.GetByIdAsync(id, cancellationToken);
@@ -347,6 +390,7 @@ public class AdminController(
     }
 
     [HttpPost("tech-groups")]
+    [Authorize(Policy = Permissions.Technologies)]
     public async Task<IActionResult> CreateTechGroup([FromBody] TechGroupPostDTO postDTO, CancellationToken cancellationToken = default)
     {
         var response = await techGroupService.CreateAsync(postDTO, cancellationToken);
@@ -354,6 +398,7 @@ public class AdminController(
     }
 
     [HttpPut("tech-groups/{id:guid}")]
+    [Authorize(Policy = Permissions.Technologies)]
     public async Task<IActionResult> UpdateTechGroup(Guid id, [FromBody] TechGroupPutDTO putDTO, CancellationToken cancellationToken = default)
     {
         var response = await techGroupService.UpdateAsync(id, putDTO, cancellationToken);
@@ -361,6 +406,7 @@ public class AdminController(
     }
 
     [HttpDelete("tech-groups/{id:guid}")]
+    [Authorize(Policy = Permissions.Technologies)]
     public async Task<IActionResult> DeleteTechGroup(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await techGroupService.DeleteAsync(id, cancellationToken);
@@ -370,6 +416,7 @@ public class AdminController(
 
     #region ContactInfo
     [HttpGet("contact-info")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> GetContactInfo(CancellationToken cancellationToken = default)
     {
         var response = await contactInfoService.GetContactInfoAsync(cancellationToken);
@@ -377,6 +424,7 @@ public class AdminController(
     }
 
     [HttpPut("contact-info")]
+    [Authorize(Policy = Permissions.Content)]
     public async Task<IActionResult> UpdateContactInfo([FromBody] ContactInfoPutDTO putDTO, CancellationToken cancellationToken = default)
     {
         var response = await contactInfoService.UpdateContactInfoAsync(putDTO, cancellationToken);
@@ -386,6 +434,7 @@ public class AdminController(
 
     #region Message
     [HttpGet("messages")]
+    [Authorize(Policy = Permissions.Messages)]
     public async Task<IActionResult> GetAllMessages(
         [FromQuery] MessageType? type, [FromQuery] MessageStatus? status,
         int page = 1, int size = 20, CancellationToken cancellationToken = default)
@@ -395,6 +444,7 @@ public class AdminController(
     }
 
     [HttpGet("messages/{id:guid}")]
+    [Authorize(Policy = Permissions.Messages)]
     public async Task<IActionResult> GetMessageById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await contactUsService.GetByIdAsync(id, cancellationToken);
@@ -402,6 +452,7 @@ public class AdminController(
     }
 
     [HttpPatch("messages/{id:guid}/status")]
+    [Authorize(Policy = Permissions.Messages)]
     public async Task<IActionResult> ChangeMessageStatus(
         Guid id, [FromBody] MessageStatusPutDTO putDTO, CancellationToken cancellationToken = default)
     {
@@ -410,6 +461,7 @@ public class AdminController(
     }
 
     [HttpDelete("messages/{id:guid}")]
+    [Authorize(Policy = Permissions.Messages)]
     public async Task<IActionResult> DeleteMessage(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await contactUsService.DeleteAsync(id, cancellationToken);
@@ -418,7 +470,24 @@ public class AdminController(
     #endregion
 
     #region User
+    [HttpGet("permissions")]
+    [Authorize(Policy = Policies.AdminOnly)]
+    public IActionResult GetPermissions()
+    {
+        var response = userService.GetPermissions();
+        return Ok(response);
+    }
+
+    [HttpPut("users/{id:guid}/permissions")]
+    [Authorize(Policy = Policies.AdminOnly)]
+    public async Task<IActionResult> UpdateUserPermissions(Guid id, [FromBody] UserPermissionsPutDTO putDTO)
+    {
+        var response = await userService.UpdatePermissionsAsync(id, putDTO);
+        return Ok(response);
+    }
+
     [HttpGet("users")]
+    [Authorize(Policy = Policies.AdminOnly)]
     public async Task<IActionResult> GetAllUsers(CancellationToken cancellationToken = default)
     {
         var response = await userService.GetAllAsync(cancellationToken);
@@ -426,6 +495,7 @@ public class AdminController(
     }
 
     [HttpGet("users/{id:guid}")]
+    [Authorize(Policy = Policies.AdminOnly)]
     public async Task<IActionResult> GetUserById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await userService.GetByIdAsync(id, cancellationToken);
@@ -433,6 +503,7 @@ public class AdminController(
     }
 
     [HttpPut("users/{id:guid}")]
+    [Authorize(Policy = Policies.AdminOnly)]
     public async Task<IActionResult> UpdateUser(Guid id, [FromBody] UserPutDTO putDTO)
     {
         var response = await userService.UpdateAsync(id, putDTO);
@@ -440,6 +511,7 @@ public class AdminController(
     }
 
     [HttpDelete("users/{id:guid}")]
+    [Authorize(Policy = Policies.AdminOnly)]
     public async Task<IActionResult> DeleteUser(Guid id)
     {
         var response = await userService.DeleteAsync(id);
@@ -448,6 +520,7 @@ public class AdminController(
     #endregion
     #region Blog
     [HttpGet("blogs")]
+    [Authorize(Policy = Permissions.Blogs)]
     public async Task<IActionResult> GetAllBlogs(CancellationToken cancellationToken = default)
     {
         var response = await blogService.GetAllAsync(cancellationToken);
@@ -455,26 +528,30 @@ public class AdminController(
     }
 
     [HttpGet("blogs/{id:guid}")]
+    [Authorize(Policy = Permissions.Blogs)]
     public async Task<IActionResult> GetBlogById(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await blogService.GetByIdAsync(id,cancellationToken);
         return Ok(response);
     }
     [HttpPost("blogs")]
+    [Authorize(Policy = Permissions.Blogs)]
     [RequestSizeLimit(5 * 1024 * 1024)] // one logo of up to 2MB
     public async Task<IActionResult> CreateBlog([FromForm] BlogPostDTO dto, CancellationToken cancellationToken = default)
     {
         var response = await blogService.CreateAsync(dto,cancellationToken);
-        return Ok(response);
+        return StatusCode(response.StatusCode, response);
     }
     [HttpPut("blogs/{id:guid}")]
+    [Authorize(Policy = Permissions.Blogs)]
     [RequestSizeLimit(5 * 1024 * 1024)] // one logo of up to 2MB
     public async Task<IActionResult> UpdateBlog(Guid id, [FromForm] BlogPutDTO dto, CancellationToken cancellationToken = default)
     {
         var response = await blogService.UpdateAsync(id,dto,cancellationToken);
         return Ok(response);
     }
-    [HttpDelete("blogs")]
+    [HttpDelete("blogs/{id:guid}")]
+    [Authorize(Policy = Permissions.Blogs)]
     public async Task<IActionResult> DeleteBlog(Guid id, CancellationToken cancellationToken = default)
     {
         var response = await blogService.DeleteAsync(id, cancellationToken);

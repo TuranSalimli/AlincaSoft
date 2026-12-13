@@ -8,5 +8,8 @@ public class UserGetDTO
     public string Email { get; set; } = string.Empty;
     public Roles Role { get; set; }
     public bool IsActive { get; set; }
+    /// <summary>Effective permissions: the admin panel shows only these sections.</summary>
+    public List<string> Permissions { get; set; } = [];
+    public bool HasCustomPermissions { get; set; }
     public DateTime CreatedAt { get; set; }
 }

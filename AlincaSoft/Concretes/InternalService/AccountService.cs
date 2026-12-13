@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using AlincaSoftApi.Extensions;
+using AlincaSoftApi.Mappings;
 using AutoMapper;
 
 namespace AlincaSoftApi.Concretes.InternalService;
@@ -33,7 +34,8 @@ public class AccountService(
             UserName = userName,
             FullName = signUpDTO.FullName.Trim(),
             Email = email,
-            PasswordHash = hasher.Hash(signUpDTO.Password)
+            PasswordHash = hasher.Hash(signUpDTO.Password),
+            Role = signUpDTO.Role
         };
 
         context.Users.Add(user);
@@ -135,7 +137,7 @@ public class AccountService(
         var user = await context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == userId, cancellationToken)
                    ?? throw new NotFoundException(ExceptionMessages.ObjectNotFound(ObjectName));
 
-        return Response<UserGetDTO>.GetSuccessResponse(mapper.Map<UserGetDTO>(user), "Məlumatlarınız.");
+        return Response<UserGetDTO>.GetSuccessResponse(mapper.ToUserDto(user), "Məlumatlarınız.");
     }
 
     #endregion

@@ -12,7 +12,9 @@ public class AutoMapperProfile : Profile
         CreateMap<Category, CategoryGetDTO>();
         CreateMap<ContactInfo, ContactInfoGetDTO>();
         CreateMap<ContactUs, MessageGetDTO>();
-        CreateMap<User, UserGetDTO>();
+        // Use mapper.ToUserDto(), which also fills the permissions.
+        CreateMap<User, UserGetDTO>()
+            .ForMember(dest => dest.Permissions, opt => opt.Ignore());
 
         CreateMap<ProjectImage, ProjectImageGetDTO>();
         CreateMap<Project, ProjectGetDTO>()

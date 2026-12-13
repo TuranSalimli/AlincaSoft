@@ -48,5 +48,30 @@ Email alınmasa, müraciət yenə saxlanılır, xəta log-a yazılır.
 | Hamı | `POST /api/Account/{sign-in,refresh-token,logout}` |
 | Daxil olmuş | `POST /api/Account/change-password`, `GET /api/Account/my-information` |
 | Admin | `POST /api/Account/sign-up` |
-| Admin | `/api/Admin/{abouts,categories,projects,services,products,stats,partners,content-blocks,tech-groups,contact-info,messages,users}` |
-| Admin | `GET /api/dashboard/{content-stats,message-stats,latest-messages}` |
+| Admin | `/api/Admin/users`, `PUT /api/Admin/users/{id}/permissions`, `GET /api/Admin/permissions` |
+| İcazə üzrə | `/api/Admin/*` və `/api/dashboard/*` (aşağıdakı cədvələ bax) |
+
+## Rollar və icazələr
+| Rol (API-də) | Kimdir | Standart icazələri |
+|---|---|---|
+| `admin` | Rəhbərlik, CTO, sistem administratoru | hamısı + istifadəçilər |
+| `projectManager` | Layihə meneceri | dashboard, messages, projects |
+| `sales` | Satış / biznes inkişafı | dashboard, messages, partners |
+| `contentManager` (əvvəlki `moderator`) | Marketinq | dashboard, content, services, partners, blogs |
+| `developer` | Proqramçı | dashboard, technologies, blogs |
+| `user` | Panelə girişi yoxdur | yoxdur |
+
+| İcazə | Bölmələr |
+|---|---|
+| `dashboard` | `dashboard/content-stats`, `dashboard/message-stats` |
+| `messages` | `Admin/messages`, `dashboard/latest-messages` |
+| `projects` | `Admin/projects`, `Admin/categories` |
+| `services` | `Admin/services`, `Admin/products` |
+| `technologies` | `Admin/tech-groups` |
+| `content` | `Admin/abouts`, `Admin/content-blocks`, `Admin/stats`, `Admin/contact-info` |
+| `partners` | `Admin/partners` |
+| `blogs` | `Admin/blogs` |
+
+Admin istifadəçinin icazələrini fərdi dəyişə bilər: `{ "permissions": ["dashboard","projects"] }`; `null` rolun standartını qaytarır.
+Rol dəyişəndə fərdi icazələr sıfırlanır, icazə dəyişəndə istifadəçi yenidən daxil olmalıdır.
+Panel menyusu üçün `GET /api/Account/my-information` cavabındakı `permissions` siyahısından istifadə edin.

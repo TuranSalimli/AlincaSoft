@@ -1,3 +1,5 @@
+using AlincaSoftApi.Authorization;
+using AlincaSoftApi.Mappings;
 using AutoMapper;
 
 namespace AlincaSoftApi.Concretes.InternalService;
@@ -10,8 +12,8 @@ public class UserService(AlincaSoftDbContext context, ICurrentUserService curren
 
     public async Task<Response<List<UserGetDTO>>> GetAllAsync(CancellationToken cancellationToken = default)
     {
-        var users = await mapper.ProjectTo<UserGetDTO>(context.Users.AsNoTracking().OrderBy(u => u.CreatedAt))
-            .ToListAsync(cancellationToken);
+        var entities = await context.Users.AsNoTracking().OrderBy(u => u.CreatedAt).ToListAsync(cancellationToken);
+        var users = entities.Select(mapper.ToUserDto).ToList();
 
         return Response<List<UserGetDTO>>.GetSuccessResponse(users, "İstifadəçilər uğurla əldə edildi.");
     }
@@ -20,7 +22,7 @@ public class UserService(AlincaSoftDbContext context, ICurrentUserService curren
     {
         var user = await FindAsync(id, cancellationToken);
 
-        return Response<UserGetDTO>.GetSuccessResponse(mapper.Map<UserGetDTO>(user), "İstifadəçi uğurla əldə edildi.");
+        return Response<UserGetDTO>.GetSuccessResponse(mapper.ToUserDto(user), "İstifadəçi uğurla əldə edildi.");
     }
 
     #endregion
@@ -40,6 +42,9 @@ public class UserService(AlincaSoftDbContext context, ICurrentUserService curren
         var accessChanged = roleChanged || !putDTO.IsActive;
         user.FullName = putDTO.FullName.Trim();
         user.Role = putDTO.Role;
+        // Hand-picked permissions belonged to the old role.
+        if (roleChanged)
+            user.CustomPermissions = null;
         user.IsActive = putDTO.IsActive;
         // Deactivation alone keeps the stamp, so the next request answers "account deactivated".
         if (roleChanged || reactivated)
@@ -49,7 +54,43 @@ public class UserService(AlincaSoftDbContext context, ICurrentUserService curren
         if (accessChanged)
             await RevokeSessionsAsync(id);
 
-        return Response<UserGetDTO>.GetSuccessResponse(mapper.Map<UserGetDTO>(user), "İstifadəçi uğurla yeniləndi.");
+        return Response<UserGetDTO>.GetSuccessResponse(mapper.ToUserDto(user), "İstifadəçi uğurla yeniləndi.");
+    }
+
+    #endregion
+
+    #region Permissions
+
+    public Response<PermissionsGetDTO> GetPermissions()
+    {
+        var dto = new PermissionsGetDTO
+        {
+            Permissions = [.. Permissions.All],
+            Roles = [.. Enum.GetValues<Roles>().Select(role => new RoleGetDTO
+            {
+                Role = role,
+                DefaultPermissions = [.. RolePermissions.Defaults(role)],
+                CanCustomize = RolePermissions.CanCustomize(role)
+            })]
+        };
+
+        return Response<PermissionsGetDTO>.GetSuccessResponse(dto, "Rollar və icazələr.");
+    }
+
+    public async Task<Response<UserGetDTO>> UpdatePermissionsAsync(Guid id, UserPermissionsPutDTO putDTO)
+    {
+        var user = await FindAsync(id);
+
+        if (!RolePermissions.CanCustomize(user.Role))
+            throw new BadRequestException("Admin və User rollarının icazələri dəyişdirilə bilməz. Əvvəlcə rolu dəyişin.");
+
+        user.CustomPermissions = putDTO.Permissions?.Distinct().ToList();
+        // Issued tokens carry the old permissions.
+        user.SecurityStamp = Guid.NewGuid().ToString();
+        await context.SaveChangesAsync();
+        await RevokeSessionsAsync(id);
+
+        return Response<UserGetDTO>.GetSuccessResponse(mapper.ToUserDto(user), "İcazələr yeniləndi.");
     }
 
     #endregion

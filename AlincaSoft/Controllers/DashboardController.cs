@@ -6,10 +6,11 @@ namespace AlincaSoftApi.Controllers;
 
 [Route("api/dashboard")]
 [ApiController]
-[Authorize(Policy = Policies.AdminOnly)]
+[Authorize(Policy = Policies.Staff)]
 public class DashboardController(IDashboardService dashboardService) : ControllerBase
 {
     [HttpGet("content-stats")]
+    [Authorize(Policy = Permissions.Dashboard)]
     public async Task<IActionResult> GetContentStats(CancellationToken cancellationToken = default)
     {
         var result = await dashboardService.GetContentStatsAsync(cancellationToken);
@@ -17,6 +18,7 @@ public class DashboardController(IDashboardService dashboardService) : Controlle
     }
 
     [HttpGet("message-stats")]
+    [Authorize(Policy = Permissions.Dashboard)]
     public async Task<IActionResult> GetMessageStats(CancellationToken cancellationToken = default)
     {
         var result = await dashboardService.GetMessageStatsAsync(cancellationToken);
@@ -24,6 +26,7 @@ public class DashboardController(IDashboardService dashboardService) : Controlle
     }
 
     [HttpGet("latest-messages")]
+    [Authorize(Policy = Permissions.Messages)]
     public async Task<IActionResult> GetLatestMessages(CancellationToken cancellationToken = default)
     {
         var result = await dashboardService.GetLatestMessagesAsync(cancellationToken);
