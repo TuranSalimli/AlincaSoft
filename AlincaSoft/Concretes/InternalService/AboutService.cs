@@ -33,6 +33,7 @@ public class AboutService(AlincaSoftDbContext context, IFileService fileService,
         var imageUrl = postDTO.Image is null ? null : await fileService.SaveImageAsync(postDTO.Image, Folder);
         var about = mapper.Map<About>(postDTO);
         about.ImageUrl = imageUrl;
+        about.ImageAlt.CopyFrom(postDTO.ImageAlt);
 
         try
         {
@@ -63,6 +64,7 @@ public class AboutService(AlincaSoftDbContext context, IFileService fileService,
         {
             mapper.Map(putDTO, about);
             about.ImageUrl = newImageUrl ?? oldImageUrl;
+            about.ImageAlt.CopyFrom(putDTO.ImageAlt);
             await context.SaveChangesAsync(cancellationToken);
         }
         catch

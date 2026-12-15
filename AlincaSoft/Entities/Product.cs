@@ -12,4 +12,6 @@ public class Product : SortableEntity
     public LocalizedText Tag { get; set; } = new();
     public LocalizedText Text { get; set; } = new();
     public LocalizedList Features { get; set; } = new();
+    public LocalizedText MetaTitle { get; set; } = new();
+    public LocalizedText MetaDescription { get; set; } = new();
 }

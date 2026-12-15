@@ -18,6 +18,8 @@ namespace AlincaSoftApi.Configurations
                 .IsRequired()
                 .HasColumnType("nvarchar(max)");
 
+            builder.OwnsText(x => x.ImageAlt);
+
             builder.Property(x => x.ImageUrl)
                 .IsRequired()
                 .HasMaxLength(500);

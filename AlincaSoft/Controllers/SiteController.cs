@@ -5,8 +5,17 @@ namespace AlincaSoftApi.Controllers;
 /// <summary>Read-only, single-language content for the landing page. lang = az | en | ru.</summary>
 [Route("api/site")]
 [ApiController]
-public class SiteController(ISiteService siteService) : ControllerBase
+public class SiteController(ISiteService siteService, ISeoService seoService) : ControllerBase
 {
+    /// <summary>Title, description, canonical, hreflang, share image and JSON-LD of one page (path without the language: /services/startup).</summary>
+    [HttpGet("meta")]
+    public async Task<IActionResult> GetMeta([FromQuery] string? lang, [FromQuery] string? path, CancellationToken cancellationToken = default)
+    {
+        var response = await seoService.GetMetaAsync(lang, path, cancellationToken);
+        Response.Headers.CacheControl = "public, max-age=60";
+        return Ok(response);
+    }
+
     [HttpGet("services")]
     public async Task<IActionResult> GetServices([FromQuery] string? lang, CancellationToken cancellationToken = default)
     {
@@ -22,9 +31,9 @@ public class SiteController(ISiteService siteService) : ControllerBase
     }
 
     [HttpGet("partners")]
-    public async Task<IActionResult> GetPartners(CancellationToken cancellationToken = default)
+    public async Task<IActionResult> GetPartners([FromQuery] string? lang, CancellationToken cancellationToken = default)
     {
-        var response = await siteService.GetPartnersAsync(cancellationToken);
+        var response = await siteService.GetPartnersAsync(lang, cancellationToken);
         return Ok(response);
     }
 

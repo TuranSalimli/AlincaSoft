@@ -20,11 +20,11 @@ public class BlogService(
     public async Task<Response<List<BlogGetDTO>>> GetAllAsync(
         CancellationToken cancellationToken = default)
     {
-        var blogs = await context.Blogs
+        var entities = await context.Blogs
             .AsNoTracking()
             .OrderByDescending(x => x.CreatedAt)
-            .ProjectTo<BlogGetDTO>(mapper.ConfigurationProvider)
             .ToListAsync(cancellationToken);
+        var blogs = mapper.Map<List<BlogGetDTO>>(entities);
 
         return Response<List<BlogGetDTO>>.GetSuccessResponse(
             blogs, "Bloglar uğurla əldə edildi.");
@@ -65,6 +65,7 @@ public class BlogService(
                 Description = postDTO.Description.Trim(),
                 ImageUrl = imageUrl
             };
+            blog.ImageAlt.CopyFrom(postDTO.ImageAlt);
 
             context.Blogs.Add(blog);
             await context.SaveChangesAsync(cancellationToken);
@@ -104,6 +105,7 @@ public class BlogService(
                 : putDTO.Subtitle.Trim();
 
             blog.Description = putDTO.Description.Trim();
+            blog.ImageAlt.CopyFrom(putDTO.ImageAlt);
 
             if (putDTO.Image is not null)
             {
@@ -167,13 +169,12 @@ public class BlogService(
 
     private async Task<BlogGetDTO> GetDtoAsync(
         Guid id, CancellationToken cancellationToken) =>
-        await context.Blogs
-            .AsNoTracking()
-            .Where(x => x.Id == id)
-            .ProjectTo<BlogGetDTO>(mapper.ConfigurationProvider)
-            .FirstOrDefaultAsync(cancellationToken)
-        ?? throw new NotFoundException(
-            ExceptionMessages.ObjectNotFound(ObjectName));
+        mapper.Map<BlogGetDTO>(
+            await context.Blogs
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == id, cancellationToken)
+            ?? throw new NotFoundException(
+                ExceptionMessages.ObjectNotFound(ObjectName)));
 
     #endregion
 }

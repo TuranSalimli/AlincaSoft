@@ -25,11 +25,11 @@ public class SiteService(AlincaSoftDbContext context) : ISiteService
         return Response<List<SiteProductDTO>>.GetSuccessResponse(products, SuccessMessage);
     }
 
-    public async Task<Response<List<SitePartnerDTO>>> GetPartnersAsync(CancellationToken cancellationToken = default)
+    public async Task<Response<List<SitePartnerDTO>>> GetPartnersAsync(string? lang, CancellationToken cancellationToken = default)
     {
         var items = await Published(context.Partners).ToListAsync(cancellationToken);
 
-        var partners = items.Select(x => new SitePartnerDTO(x.Name, x.LogoUrl, x.Website)).ToList();
+        var partners = items.Select(x => new SitePartnerDTO(x.Name, x.LogoUrl, x.Website, x.LogoAlt.Get(lang))).ToList();
 
         return Response<List<SitePartnerDTO>>.GetSuccessResponse(partners, SuccessMessage);
     }

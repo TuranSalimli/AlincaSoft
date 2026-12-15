@@ -37,6 +37,15 @@ var app = builder.Build();
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
+// The API and Swagger are not for search engines (the landing page's own pages are).
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path;
+    if (path.StartsWithSegments("/api") || path.StartsWithSegments("/swagger"))
+        context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+    await next();
+});
+
 if (!app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 
@@ -45,10 +54,12 @@ app.UseCors();
 app.UseRateLimiter();
 
 app.UseAuthentication();
-app.UseAuthorization();
 
+// Before authorization: an outdated token answers 401 (sign in again), not 403.
 app.UseMiddleware<SecurityStampValidationMiddleware>();
 app.UseMiddleware<UserDeactivationMiddleware>();
+
+app.UseAuthorization();
 
 /*if (app.Environment.IsDevelopment())
 {

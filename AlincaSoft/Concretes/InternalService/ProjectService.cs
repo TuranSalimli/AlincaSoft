@@ -1,3 +1,4 @@
+using AlincaSoftApi.Helpers;
 using AlincaSoftApi.Validators;
 using AutoMapper;
 
@@ -12,9 +13,9 @@ public class ProjectService(AlincaSoftDbContext context, IFileService fileServic
 
     public async Task<Response<List<ProjectGetDTO>>> GetAllAsync(CancellationToken cancellationToken = default)
     {
-        var projects = await mapper
-            .ProjectTo<ProjectGetDTO>(context.Projects.AsNoTracking().OrderByDescending(x => x.CreatedAt))
+        var entities = await WithDetails(context.Projects.AsNoTracking()).OrderByDescending(x => x.CreatedAt)
             .ToListAsync(cancellationToken);
+        var projects = mapper.Map<List<ProjectGetDTO>>(entities);
 
         return Response<List<ProjectGetDTO>>.GetSuccessResponse(projects, "Layihələr uğurla əldə edildi.");
     }
@@ -42,6 +43,7 @@ public class ProjectService(AlincaSoftDbContext context, IFileService fileServic
             project = new Project
             {
                 CategoryId = postDTO.CategoryId,
+                Slug = await ResolveSlugAsync(postDTO.Slug, postDTO.Title, null, cancellationToken),
                 Title = postDTO.Title.Trim(),
                 Subtitle = postDTO.Subtitle.Trim(),
                 Description = postDTO.Description.Trim(),
@@ -49,8 +51,17 @@ public class ProjectService(AlincaSoftDbContext context, IFileService fileServic
                 ImageUrl = await UploadAsync(image, uploaded)
             };
 
+            project.MetaTitle.CopyFrom(postDTO.MetaTitle);
+            project.MetaDescription.CopyFrom(postDTO.MetaDescription);
+            project.ImageAlt.CopyFrom(postDTO.ImageAlt);
+
+            var galleryIndex = 0;
             foreach (var galleryImage in postDTO.Images ?? [])
-                project.ProjectImages.Add(new ProjectImage { ImageUrl = await UploadAsync(galleryImage, uploaded) });
+            {
+                var galleryItem = new ProjectImage { ImageUrl = await UploadAsync(galleryImage, uploaded) };
+                galleryItem.ImageAlt.CopyFrom(postDTO.ImageAlts?.ElementAtOrDefault(galleryIndex++));
+                project.ProjectImages.Add(galleryItem);
+            }
 
             context.Projects.Add(project);
             await context.SaveChangesAsync(cancellationToken); // project and gallery are saved in one transaction
@@ -86,6 +97,10 @@ public class ProjectService(AlincaSoftDbContext context, IFileService fileServic
         try
         {
             project.CategoryId = putDTO.CategoryId;
+            project.Slug = await ResolveSlugAsync(putDTO.Slug, putDTO.Title, project.Id, cancellationToken);
+            project.MetaTitle.CopyFrom(putDTO.MetaTitle);
+            project.MetaDescription.CopyFrom(putDTO.MetaDescription);
+            project.ImageAlt.CopyFrom(putDTO.ImageAlt);
             project.Title = putDTO.Title.Trim();
             project.Subtitle = putDTO.Subtitle.Trim();
             project.Description = putDTO.Description.Trim();
@@ -97,13 +112,19 @@ public class ProjectService(AlincaSoftDbContext context, IFileService fileServic
                 project.ImageUrl = await UploadAsync(putDTO.Image, uploaded);
             }
 
+            foreach (var existing in putDTO.ExistingImageAlts ?? [])
+                project.ProjectImages.FirstOrDefault(x => x.Id == existing.Id)?.ImageAlt.CopyFrom(existing.ImageAlt);
+
+            var galleryIndex = 0;
             foreach (var galleryImage in putDTO.Images ?? [])
             {
-                context.ProjectImages.Add(new ProjectImage
+                var galleryItem = new ProjectImage
                 {
                     ProjectId = project.Id,
                     ImageUrl = await UploadAsync(galleryImage, uploaded)
-                });
+                };
+                galleryItem.ImageAlt.CopyFrom(putDTO.ImageAlts?.ElementAtOrDefault(galleryIndex++));
+                context.ProjectImages.Add(galleryItem);
             }
 
             await context.SaveChangesAsync(cancellationToken);
@@ -160,9 +181,16 @@ public class ProjectService(AlincaSoftDbContext context, IFileService fileServic
         ?? throw new NotFoundException(ExceptionMessages.ObjectNotFound(ObjectName));
 
     private async Task<ProjectGetDTO> GetDtoAsync(Guid id, CancellationToken cancellationToken) =>
-        await mapper.ProjectTo<ProjectGetDTO>(context.Projects.AsNoTracking().Where(x => x.Id == id))
-            .FirstOrDefaultAsync(cancellationToken)
-        ?? throw new NotFoundException(ExceptionMessages.ObjectNotFound(ObjectName));
+        mapper.Map<ProjectGetDTO>(
+            await WithDetails(context.Projects.AsNoTracking()).FirstOrDefaultAsync(x => x.Id == id, cancellationToken)
+            ?? throw new NotFoundException(ExceptionMessages.ObjectNotFound(ObjectName)));
+
+    private static IQueryable<Project> WithDetails(IQueryable<Project> query) =>
+        query.Include(x => x.Category).Include(x => x.ProjectImages);
+
+    private Task<string> ResolveSlugAsync(string? requested, string title, Guid? ownId, CancellationToken cancellationToken) =>
+        SlugHelper.ResolveAsync(requested, [title], "project", ObjectName,
+            slug => context.Projects.AnyAsync(x => x.Slug == slug && x.Id != ownId, cancellationToken));
 
     private async Task EnsureCategoryExistsAsync(Guid categoryId, CancellationToken cancellationToken)
     {

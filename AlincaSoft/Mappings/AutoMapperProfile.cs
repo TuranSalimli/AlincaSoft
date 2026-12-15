@@ -14,7 +14,8 @@ public class AutoMapperProfile : Profile
         CreateMap<ContactUs, MessageGetDTO>();
         // Use mapper.ToUserDto(), which also fills the permissions.
         CreateMap<User, UserGetDTO>()
-            .ForMember(dest => dest.Permissions, opt => opt.Ignore());
+            .ForMember(dest => dest.Permissions, opt => opt.Ignore())
+            .ForMember(dest => dest.HasCustomPermissions, opt => opt.Ignore());
 
         CreateMap<ProjectImage, ProjectImageGetDTO>();
         CreateMap<Project, ProjectGetDTO>()
@@ -45,8 +46,10 @@ public class InputMappingProfile : Profile
         CreateMap<LocalizedList, LocalizedList>();
 
         // About mappings (the image is handled by the service)
-        CreateMap<AboutPostDTO, About>(MemberList.None);
-        CreateMap<AboutPutDTO, About>(MemberList.None);
+        CreateMap<AboutPostDTO, About>(MemberList.None)
+            .ForMember(dest => dest.ImageAlt, opt => opt.Ignore());
+        CreateMap<AboutPutDTO, About>(MemberList.None)
+            .ForMember(dest => dest.ImageAlt, opt => opt.Ignore());
 
         // Category mappings
         CreateMap<CategoryPostDTO, Category>(MemberList.Source);
@@ -82,10 +85,12 @@ public class InputMappingProfile : Profile
 
         // Blog mappings
         CreateMap<BlogPostDTO, Blog>(MemberList.None)
-            .ForMember(dest => dest.ImageUrl, opt => opt.Ignore());
+            .ForMember(dest => dest.ImageUrl, opt => opt.Ignore())
+            .ForMember(dest => dest.ImageAlt, opt => opt.Ignore());
 
         CreateMap<BlogPutDTO, Blog>(MemberList.None)
-            .ForMember(dest => dest.ImageUrl, opt => opt.Ignore());
+            .ForMember(dest => dest.ImageUrl, opt => opt.Ignore())
+            .ForMember(dest => dest.ImageAlt, opt => opt.Ignore());
     }
 
     private static string? NullIfBlank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value;

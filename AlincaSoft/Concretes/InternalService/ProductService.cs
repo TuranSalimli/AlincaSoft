@@ -9,7 +9,8 @@ public class ProductService(AlincaSoftDbContext context, IMapper mapper)
 
     protected override async Task EnsureCanSaveAsync(Product entity, CancellationToken cancellationToken)
     {
-        if (await Context.Products.AnyAsync(x => x.Slug == entity.Slug && x.Id != entity.Id, cancellationToken))
-            throw new AlreadyExistsException(ExceptionMessages.DuplicateFound(ObjectName, "Slug", entity.Slug));
+        entity.Slug = await SlugHelper.ResolveAsync(
+            entity.Slug, [entity.Name], "product", ObjectName,
+            slug => Context.Products.AnyAsync(x => x.Slug == slug && x.Id != entity.Id, cancellationToken));
     }
 }

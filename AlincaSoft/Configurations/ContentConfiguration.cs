@@ -32,6 +32,8 @@ public class ServiceConfiguration : IEntityTypeConfiguration<Service>
         builder.OwnsText(x => x.Title);
         builder.OwnsText(x => x.Text);
         builder.OwnsList(x => x.Points);
+        builder.OwnsText(x => x.MetaTitle);
+        builder.OwnsText(x => x.MetaDescription);
     }
 }
 
@@ -47,6 +49,8 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.OwnsText(x => x.Tag);
         builder.OwnsText(x => x.Text);
         builder.OwnsList(x => x.Features);
+        builder.OwnsText(x => x.MetaTitle);
+        builder.OwnsText(x => x.MetaDescription);
     }
 }
 

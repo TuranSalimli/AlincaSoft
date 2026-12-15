@@ -21,5 +21,6 @@ public static class DatabaseInitializer
         await ContactInfoSeeder.SeedAsync(context);
         await UserSeeder.SeedAsync(context, configuration);
         await ContentSeeder.SeedAsync(context);
+        await SeoSeeder.SeedAsync(context, configuration);
     }
 }

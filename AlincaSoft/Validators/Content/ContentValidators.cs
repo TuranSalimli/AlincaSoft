@@ -1,3 +1,4 @@
+using AlincaSoftApi.Helpers;
 using FluentValidation;
 
 namespace AlincaSoftApi.Validators;
@@ -9,11 +10,32 @@ internal static class SlugRules
             .Matches("^[a-z0-9]+(-[a-z0-9]+)*$").WithMessage("Slug yalnız kiçik latın hərfləri, rəqəm və tire ola bilər.");
 }
 
+internal static class SeoRules
+{
+    public const int MaxTitle = 70;
+    public const int MaxDescription = 300;
+    public const int MaxAlt = 250;
+
+    /// <summary>Empty is allowed: the slug is generated.</summary>
+    public static IRuleBuilderOptions<T, string?> OptionalSlug<T>(this IRuleBuilder<T, string?> rule) =>
+        rule.Must(slug => string.IsNullOrWhiteSpace(slug) || SlugHelper.IsValid(slug.Trim()))
+            .WithMessage("Slug yalnız kiçik latın hərfləri, rəqəm və tire ola bilər (maksimum 100 simvol).");
+
+    public static void MetaRules<T>(this AbstractValidator<T> validator,
+        System.Linq.Expressions.Expression<Func<T, LocalizedText>> title,
+        System.Linq.Expressions.Expression<Func<T, LocalizedText>> description)
+    {
+        validator.RuleFor(title).OptionalLocalized(MaxTitle);
+        validator.RuleFor(description).OptionalLocalized(MaxDescription);
+    }
+}
+
 public class ServicePostDTOValidator : AbstractValidator<ServicePostDTO>
 {
     public ServicePostDTOValidator()
     {
-        RuleFor(x => x.Slug).ValidSlug();
+        RuleFor(x => x.Slug).OptionalSlug();
+        this.MetaRules(x => x.MetaTitle, x => x.MetaDescription);
         RuleFor(x => x.Icon).RequiredText(50);
         RuleFor(x => x.Tag).RequiredLocalized(100);
         RuleFor(x => x.Title).RequiredLocalized(250);
@@ -26,7 +48,8 @@ public class ProductPostDTOValidator : AbstractValidator<ProductPostDTO>
 {
     public ProductPostDTOValidator()
     {
-        RuleFor(x => x.Slug).ValidSlug();
+        RuleFor(x => x.Slug).OptionalSlug();
+        this.MetaRules(x => x.MetaTitle, x => x.MetaDescription);
         RuleFor(x => x.Kind).RequiredText(50);
         RuleFor(x => x.Name).RequiredText(150);
         RuleFor(x => x.Status).IsInEnum();

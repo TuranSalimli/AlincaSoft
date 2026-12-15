@@ -71,7 +71,17 @@ Email alınmasa, müraciət yenə saxlanılır, xəta log-a yazılır.
 | `content` | `Admin/abouts`, `Admin/content-blocks`, `Admin/stats`, `Admin/contact-info` |
 | `partners` | `Admin/partners` |
 | `blogs` | `Admin/blogs` |
+| `seo` | `Admin/seo`, `Admin/seo/pages/{page}` |
 
 Admin istifadəçinin icazələrini fərdi dəyişə bilər: `{ "permissions": ["dashboard","projects"] }`; `null` rolun standartını qaytarır.
 Rol dəyişəndə fərdi icazələr sıfırlanır, icazə dəyişəndə istifadəçi yenidən daxil olmalıdır.
 Panel menyusu üçün `GET /api/Account/my-information` cavabındakı `permissions` siyahısından istifadə edin.
+
+## SEO
+
+- Admin: `GET/PUT /api/Admin/seo` (sayt adı, domen, title/description, OG şəkli, favicon, loqo; AZ/EN/RU), `PUT /api/Admin/seo/pages/{home|about|contact|services|products|projects}` (səhifə meta-sı).
+- Xidmət, məhsul və layihə formalarında `slug`, `metaTitle`, `metaDescription`; şəkillərdə `imageAlt` (AZ/EN/RU). Slug boş buraxılsa başlıqdan yaranır, məşğuldursa `-2`, `-3` əlavə olunur.
+- Boş meta sahəsi üçün ardıcıllıq: öz meta → başlıq + sayt adı → ümumi SEO ayarı.
+- Ictimai: `GET /api/site/meta?lang=&path=` (title, description, canonical, hreflang, OG, JSON-LD), `GET /sitemap.xml` (yeni xidmət/məhsul/layihə avtomatik düşür, 5 dəq keş), `GET /robots.txt` (sitemap linki ilə).
+- `/api` və `/swagger` cavablarına `X-Robots-Tag: noindex` əlavə olunur.
+- Ilk açılışda `SeoSeeder` ümumi ayarı, səhifə meta-larını yaradır və slug-sız layihələrə slug verir. Domen: appsettings-də `Seo:SiteUrl` və ya admin paneldə "SEO ayarları".

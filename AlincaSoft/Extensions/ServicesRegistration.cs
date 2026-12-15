@@ -63,6 +63,7 @@ public static class ServicesRegistration
         services.AddScoped<ISiteService, SiteService>();
         services.AddScoped<IDashboardService, DashboardService>();
         services.AddScoped<IBlogService, BlogService>();
+        services.AddScoped<ISeoService, SeoService>();
 
         //RateLimit
         services.AddRateLimiter(options =>

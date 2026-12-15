@@ -19,6 +19,17 @@ public class ProjectConfiguration : IEntityTypeConfiguration<Project>
             .IsRequired()
             .HasColumnType("nvarchar(max)");
 
+        builder.Property(p => p.Slug)
+            .IsRequired()
+            .HasMaxLength(100);
+
+        // Rows without a slug yet (before the startup backfill) do not collide.
+        builder.HasIndex(p => p.Slug).IsUnique().HasFilter("[IsDeleted] = 0 AND [Slug] <> ''");
+
+        builder.OwnsText(p => p.MetaTitle);
+        builder.OwnsText(p => p.MetaDescription);
+        builder.OwnsText(p => p.ImageAlt);
+
         builder.Property(p => p.Link)
             .HasMaxLength(500);
 

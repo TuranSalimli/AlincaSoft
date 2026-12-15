@@ -11,6 +11,7 @@ namespace AlincaSoftApi.Validators.Blog
             RuleFor(x => x.Subtitle).MaximumLength(300).WithMessage("Maksimum 300 simvol ola bilər.");
             RuleFor(x => x.Description).RequiredText(20_000);
             RuleFor(x => x.Image).NotNull().WithMessage("Şəkil mütləqdir.").ValidImage();
+            RuleFor(x => x.ImageAlt).OptionalLocalized(SeoRules.MaxAlt);
         }
     }
 
@@ -23,6 +24,7 @@ namespace AlincaSoftApi.Validators.Blog
             RuleFor(x => x.Subtitle).MaximumLength(300).WithMessage("Maksimum 300 simvol ola bilər.");
             RuleFor(x => x.Description).RequiredText(20_000);
             RuleFor(x => x.Image).ValidImage();
+            RuleFor(x => x.ImageAlt).OptionalLocalized(SeoRules.MaxAlt);
         }
     }
 }

@@ -9,7 +9,7 @@ public static class RolePermissions
         Roles.ProjectManager => [Permissions.Dashboard, Permissions.Messages, Permissions.Projects],
         Roles.Sales => [Permissions.Dashboard, Permissions.Messages, Permissions.Partners],
         Roles.ContentManager =>
-            [Permissions.Dashboard, Permissions.Content, Permissions.Services, Permissions.Partners, Permissions.Blogs],
+            [Permissions.Dashboard, Permissions.Content, Permissions.Services, Permissions.Partners, Permissions.Blogs, Permissions.Seo],
         Roles.Developer => [Permissions.Dashboard, Permissions.Technologies, Permissions.Blogs],
         _ => []
     };

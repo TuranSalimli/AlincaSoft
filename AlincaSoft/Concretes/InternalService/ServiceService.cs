@@ -9,7 +9,8 @@ public class ServiceService(AlincaSoftDbContext context, IMapper mapper)
 
     protected override async Task EnsureCanSaveAsync(Service entity, CancellationToken cancellationToken)
     {
-        if (await Context.Services.AnyAsync(x => x.Slug == entity.Slug && x.Id != entity.Id, cancellationToken))
-            throw new AlreadyExistsException(ExceptionMessages.DuplicateFound(ObjectName, "Slug", entity.Slug));
+        entity.Slug = await SlugHelper.ResolveAsync(
+            entity.Slug, [entity.Title.Az, entity.Title.En, entity.Title.Ru], "service", ObjectName,
+            slug => Context.Services.AnyAsync(x => x.Slug == slug && x.Id != entity.Id, cancellationToken));
     }
 }

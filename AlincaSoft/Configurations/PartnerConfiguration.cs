@@ -15,6 +15,8 @@ public class PartnerConfiguration : IEntityTypeConfiguration<Partner>
             .IsRequired()
             .HasMaxLength(1000);
 
+        builder.OwnsText(x => x.LogoAlt);
+
         builder.Property(x => x.Website)
             .HasMaxLength(500);
     }

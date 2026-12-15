@@ -324,6 +324,45 @@ namespace AlincaSoftApi.Migrations
                     b.ToTable("ContentBlocks");
                 });
 
+            modelBuilder.Entity("AlincaSoftApi.Entities.PageSeo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModifiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Page")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Page")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
+
+                    b.ToTable("PageSeos");
+                });
+
             modelBuilder.Entity("AlincaSoftApi.Entities.Partner", b =>
                 {
                     b.Property<Guid>("Id")
@@ -485,6 +524,11 @@ namespace AlincaSoftApi.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.Property<string>("Subtitle")
                         .IsRequired()
                         .HasMaxLength(1024)
@@ -498,6 +542,10 @@ namespace AlincaSoftApi.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
+
+                    b.HasIndex("Slug")
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0 AND [Slug] <> ''");
 
                     b.ToTable("Projects");
                 });
@@ -592,6 +640,60 @@ namespace AlincaSoftApi.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("RefreshTokens");
+                });
+
+            modelBuilder.Entity("AlincaSoftApi.Entities.SeoSettings", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FaviconUrl")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModifiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LogoUrl")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("OgImageUrl")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("SiteName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("SiteUrl")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SeoSettings");
                 });
 
             modelBuilder.Entity("AlincaSoftApi.Entities.Service", b =>
@@ -814,6 +916,68 @@ namespace AlincaSoftApi.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("AlincaSoftApi.Entities.About", b =>
+                {
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "ImageAlt", b1 =>
+                        {
+                            b1.Property<Guid>("AboutId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("AboutId");
+
+                            b1.ToTable("Abouts");
+
+                            b1.WithOwner()
+                                .HasForeignKey("AboutId");
+                        });
+
+                    b.Navigation("ImageAlt")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AlincaSoftApi.Entities.Blog", b =>
+                {
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "ImageAlt", b1 =>
+                        {
+                            b1.Property<Guid>("BlogId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("BlogId");
+
+                            b1.ToTable("Blogs");
+
+                            b1.WithOwner()
+                                .HasForeignKey("BlogId");
+                        });
+
+                    b.Navigation("ImageAlt")
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AlincaSoftApi.Entities.ContentBlock", b =>
                 {
                     b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "Subtitle", b1 =>
@@ -901,9 +1065,149 @@ namespace AlincaSoftApi.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("AlincaSoftApi.Entities.PageSeo", b =>
+                {
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "MetaDescription", b1 =>
+                        {
+                            b1.Property<Guid>("PageSeoId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("PageSeoId");
+
+                            b1.ToTable("PageSeos");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PageSeoId");
+                        });
+
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "MetaTitle", b1 =>
+                        {
+                            b1.Property<Guid>("PageSeoId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("PageSeoId");
+
+                            b1.ToTable("PageSeos");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PageSeoId");
+                        });
+
+                    b.Navigation("MetaDescription")
+                        .IsRequired();
+
+                    b.Navigation("MetaTitle")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AlincaSoftApi.Entities.Partner", b =>
+                {
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "LogoAlt", b1 =>
+                        {
+                            b1.Property<Guid>("PartnerId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("PartnerId");
+
+                            b1.ToTable("Partners");
+
+                            b1.WithOwner()
+                                .HasForeignKey("PartnerId");
+                        });
+
+                    b.Navigation("LogoAlt")
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AlincaSoftApi.Entities.Product", b =>
                 {
                     b.OwnsOne("AlincaSoftApi.Entities.LocalizedList", "Features", b1 =>
+                        {
+                            b1.Property<Guid>("ProductId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ProductId");
+
+                            b1.ToTable("Products");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProductId");
+                        });
+
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "MetaDescription", b1 =>
+                        {
+                            b1.Property<Guid>("ProductId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ProductId");
+
+                            b1.ToTable("Products");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProductId");
+                        });
+
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "MetaTitle", b1 =>
                         {
                             b1.Property<Guid>("ProductId")
                                 .HasColumnType("uniqueidentifier");
@@ -981,6 +1285,12 @@ namespace AlincaSoftApi.Migrations
                     b.Navigation("Features")
                         .IsRequired();
 
+                    b.Navigation("MetaDescription")
+                        .IsRequired();
+
+                    b.Navigation("MetaTitle")
+                        .IsRequired();
+
                     b.Navigation("Tag")
                         .IsRequired();
 
@@ -996,7 +1306,91 @@ namespace AlincaSoftApi.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "ImageAlt", b1 =>
+                        {
+                            b1.Property<Guid>("ProjectId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ProjectId");
+
+                            b1.ToTable("Projects");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProjectId");
+                        });
+
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "MetaDescription", b1 =>
+                        {
+                            b1.Property<Guid>("ProjectId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ProjectId");
+
+                            b1.ToTable("Projects");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProjectId");
+                        });
+
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "MetaTitle", b1 =>
+                        {
+                            b1.Property<Guid>("ProjectId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ProjectId");
+
+                            b1.ToTable("Projects");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProjectId");
+                        });
+
                     b.Navigation("Category");
+
+                    b.Navigation("ImageAlt")
+                        .IsRequired();
+
+                    b.Navigation("MetaDescription")
+                        .IsRequired();
+
+                    b.Navigation("MetaTitle")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("AlincaSoftApi.Entities.ProjectImage", b =>
@@ -1005,6 +1399,34 @@ namespace AlincaSoftApi.Migrations
                         .WithMany("ProjectImages")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "ImageAlt", b1 =>
+                        {
+                            b1.Property<Guid>("ProjectImageId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ProjectImageId");
+
+                            b1.ToTable("ProjectImages");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProjectImageId");
+                        });
+
+                    b.Navigation("ImageAlt")
                         .IsRequired();
 
                     b.Navigation("Project");
@@ -1021,8 +1443,145 @@ namespace AlincaSoftApi.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("AlincaSoftApi.Entities.SeoSettings", b =>
+                {
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "DefaultDescription", b1 =>
+                        {
+                            b1.Property<Guid>("SeoSettingsId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("SeoSettingsId");
+
+                            b1.ToTable("SeoSettings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("SeoSettingsId");
+                        });
+
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "DefaultTitle", b1 =>
+                        {
+                            b1.Property<Guid>("SeoSettingsId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("SeoSettingsId");
+
+                            b1.ToTable("SeoSettings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("SeoSettingsId");
+                        });
+
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "OgImageAlt", b1 =>
+                        {
+                            b1.Property<Guid>("SeoSettingsId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("SeoSettingsId");
+
+                            b1.ToTable("SeoSettings");
+
+                            b1.WithOwner()
+                                .HasForeignKey("SeoSettingsId");
+                        });
+
+                    b.Navigation("DefaultDescription")
+                        .IsRequired();
+
+                    b.Navigation("DefaultTitle")
+                        .IsRequired();
+
+                    b.Navigation("OgImageAlt")
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AlincaSoftApi.Entities.Service", b =>
                 {
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "MetaDescription", b1 =>
+                        {
+                            b1.Property<Guid>("ServiceId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ServiceId");
+
+                            b1.ToTable("Services");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ServiceId");
+                        });
+
+                    b.OwnsOne("AlincaSoftApi.Entities.LocalizedText", "MetaTitle", b1 =>
+                        {
+                            b1.Property<Guid>("ServiceId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Az")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("En")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Ru")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ServiceId");
+
+                            b1.ToTable("Services");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ServiceId");
+                        });
+
                     b.OwnsOne("AlincaSoftApi.Entities.LocalizedList", "Points", b1 =>
                         {
                             b1.Property<Guid>("ServiceId")
@@ -1122,6 +1681,12 @@ namespace AlincaSoftApi.Migrations
                             b1.WithOwner()
                                 .HasForeignKey("ServiceId");
                         });
+
+                    b.Navigation("MetaDescription")
+                        .IsRequired();
+
+                    b.Navigation("MetaTitle")
+                        .IsRequired();
 
                     b.Navigation("Points")
                         .IsRequired();

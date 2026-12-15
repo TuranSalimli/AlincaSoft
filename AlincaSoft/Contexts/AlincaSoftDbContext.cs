@@ -21,6 +21,8 @@ public class AlincaSoftDbContext(DbContextOptions<AlincaSoftDbContext> options) 
     public DbSet<ContentBlock> ContentBlocks => Set<ContentBlock>();
     public DbSet<TechGroup> TechGroups => Set<TechGroup>();
     public DbSet<Blog> Blogs => Set<Blog>();
+    public DbSet<SeoSettings> SeoSettings => Set<SeoSettings>();
+    public DbSet<PageSeo> PageSeos => Set<PageSeo>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

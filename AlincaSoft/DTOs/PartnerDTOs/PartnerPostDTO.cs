@@ -7,4 +7,5 @@ public class PartnerPostDTO
     public int SortOrder { get; set; }
     public bool IsActive { get; set; } = true;
     public IFormFile? Logo { get; set; }
+    public LocalizedText LogoAlt { get; set; } = new();
 }

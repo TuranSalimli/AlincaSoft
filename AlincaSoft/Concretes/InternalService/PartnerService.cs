@@ -11,9 +11,9 @@ public class PartnerService(AlincaSoftDbContext context, IFileService fileServic
 
     public async Task<Response<List<PartnerGetDTO>>> GetAllAsync(CancellationToken cancellationToken = default)
     {
-        var partners = await mapper
-            .ProjectTo<PartnerGetDTO>(context.Partners.AsNoTracking().OrderBy(x => x.SortOrder).ThenBy(x => x.CreatedAt))
+        var entities = await context.Partners.AsNoTracking().OrderBy(x => x.SortOrder).ThenBy(x => x.CreatedAt)
             .ToListAsync(cancellationToken);
+        var partners = mapper.Map<List<PartnerGetDTO>>(entities);
 
         return Response<List<PartnerGetDTO>>.GetSuccessResponse(partners, "Partnyorlar uğurla əldə edildi.");
     }
@@ -45,6 +45,7 @@ public class PartnerService(AlincaSoftDbContext context, IFileService fileServic
                 IsActive = postDTO.IsActive,
                 LogoUrl = logoUrl
             };
+            partner.LogoAlt.CopyFrom(postDTO.LogoAlt);
 
             context.Partners.Add(partner);
             await context.SaveChangesAsync(cancellationToken);
@@ -77,6 +78,7 @@ public class PartnerService(AlincaSoftDbContext context, IFileService fileServic
             partner.Website = NormalizeWebsite(putDTO.Website);
             partner.SortOrder = putDTO.SortOrder;
             partner.IsActive = putDTO.IsActive;
+            partner.LogoAlt.CopyFrom(putDTO.LogoAlt);
 
             if (putDTO.Logo is not null)
             {
@@ -127,9 +129,9 @@ public class PartnerService(AlincaSoftDbContext context, IFileService fileServic
         ?? throw new NotFoundException(ExceptionMessages.ObjectNotFound(ObjectName));
 
     private async Task<PartnerGetDTO> GetDtoAsync(Guid id, CancellationToken cancellationToken) =>
-        await mapper.ProjectTo<PartnerGetDTO>(context.Partners.AsNoTracking().Where(x => x.Id == id))
-            .FirstOrDefaultAsync(cancellationToken)
-        ?? throw new NotFoundException(ExceptionMessages.ObjectNotFound(ObjectName));
+        mapper.Map<PartnerGetDTO>(
+            await context.Partners.AsNoTracking().FirstOrDefaultAsync(x => x.Id == id, cancellationToken)
+            ?? throw new NotFoundException(ExceptionMessages.ObjectNotFound(ObjectName)));
 
     private static string? NormalizeWebsite(string? website) =>
         string.IsNullOrWhiteSpace(website) ? null : website.Trim();

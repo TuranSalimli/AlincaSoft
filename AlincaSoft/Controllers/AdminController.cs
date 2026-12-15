@@ -22,6 +22,7 @@ public class AdminController(
     IContactInfoService contactInfoService,
     IContactUsService contactUsService,
     IBlogService blogService,
+    ISeoService seoService,
     IUserService userService) : ControllerBase
 {
     #region About
@@ -558,5 +559,32 @@ public class AdminController(
         return Ok(response);
     }
 
+    #endregion
+
+    #region Seo
+    [HttpGet("seo")]
+    [Authorize(Policy = Permissions.Seo)]
+    public async Task<IActionResult> GetSeo(CancellationToken cancellationToken = default)
+    {
+        var response = await seoService.GetAsync(cancellationToken);
+        return Ok(response);
+    }
+
+    [HttpPut("seo")]
+    [Authorize(Policy = Permissions.Seo)]
+    [RequestSizeLimit(10 * 1024 * 1024)] // up to three images of 2MB
+    public async Task<IActionResult> UpdateSeo([FromForm] SeoSettingsPutDTO putDTO, CancellationToken cancellationToken = default)
+    {
+        var response = await seoService.UpdateSettingsAsync(putDTO, cancellationToken);
+        return Ok(response);
+    }
+
+    [HttpPut("seo/pages/{page}")]
+    [Authorize(Policy = Permissions.Seo)]
+    public async Task<IActionResult> UpdateSeoPage(PageKey page, PageSeoPutDTO putDTO, CancellationToken cancellationToken = default)
+    {
+        var response = await seoService.UpdatePageAsync(page, putDTO, cancellationToken);
+        return Ok(response);
+    }
     #endregion
 }
