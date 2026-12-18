@@ -1,0 +1,13 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY AlincaSoft/AlincaSoftApi.csproj AlincaSoft/
+RUN dotnet restore AlincaSoft/AlincaSoftApi.csproj
+COPY AlincaSoft/ AlincaSoft/
+RUN dotnet publish AlincaSoft/AlincaSoftApi.csproj -c Release -o /app --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+COPY --from=build /app .
+USER $APP_UID
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "AlincaSoftApi.dll"]

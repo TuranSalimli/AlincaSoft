@@ -14,3 +14,7 @@ obj/
 # Temporary files
 *.tmp
 *.log
+
+# Gizli ayarlar
+AlincaSoft/appsettings.Development.json
+.env

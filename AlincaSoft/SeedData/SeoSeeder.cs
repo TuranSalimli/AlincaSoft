@@ -94,5 +94,6 @@ public static class SeoSeeder
         }
 
         await context.SaveChangesAsync();
+      
     }
 }
