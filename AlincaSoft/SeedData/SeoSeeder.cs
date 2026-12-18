@@ -5,7 +5,7 @@ namespace AlincaSoftApi.SeedData;
 /// <summary>Default SEO values (the texts the landing page used so far) and the slugs of existing projects.</summary>
 public static class SeoSeeder
 {
-    private const string DefaultSiteUrl = "https://alinca-soft-landing.vercel.app";
+    private const string DefaultSiteUrl = "https://alincasoft.com";
 
     public static SeoSettings CreateSettings(IConfiguration configuration)
     {
